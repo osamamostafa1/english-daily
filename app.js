@@ -103,6 +103,9 @@ function drawHome() {
 /* ---------- YouTube player ---------- */
 let YT_READY = false, player = null, curV = null, T = null, speed = 1, tick = null, segEnd = null, onSegEnd = null;
 window.onYouTubeIframeAPIReady = () => { YT_READY = true; if (curV) makePlayer(curV); };
+// if YouTube finished loading before this file ran, start anyway
+if (window.YT && window.YT.Player) YT_READY = true;
+else { const ytWait = setInterval(() => { if (window.YT && window.YT.Player) { clearInterval(ytWait); if (!YT_READY) { YT_READY = true; if (curV) makePlayer(curV); } } }, 300); }
 function makePlayer(v) {
   if (!YT_READY) return;
   if (player && player.loadVideoById) { player.cueVideoById(v); return; }
