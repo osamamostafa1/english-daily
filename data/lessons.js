@@ -1,4 +1,4 @@
-// Lessons prepared by Claude. Add a new lesson: paste it in the app (Listen tab), or add it here.
+// Lessons prepared by Claude. Copied here automatically from ../../lessons by the local app.
 window.ED_LESSONS = {
  "erjMgola4fQ": {
   "v": "erjMgola4fQ",
