@@ -10,12 +10,21 @@ const api = (url, body) => window.LOCALAPI(url, body); // no server: see localap
 
 /* ---------- state ---------- */
 let LEVELS = [], AI = false, P = { level: "A2", done: {}, days: [], words: [], steps: {} };
-let saveT; const save = () => { clearTimeout(saveT); saveT = setTimeout(() => api("/api/progress", P).catch(() => toast("مقدرتش أحفظ التقدّم")), 400); };
+let saveT, savePending = false;
+const save = () => { savePending = true; clearTimeout(saveT); saveT = setTimeout(flushSave, 400); };
+function flushSave(closing) {
+  clearTimeout(saveT); if (!savePending) return; savePending = false;
+  if (closing && !window.LOCALAPI && navigator.sendBeacon && navigator.sendBeacon("/api/progress", new Blob([JSON.stringify(P)], { type: "application/json" }))) return;
+  api("/api/progress", P).catch(() => toast("مقدرتش أحفظ التقدّم"));
+}
+// save right away when the page is closed or hidden
+addEventListener("pagehide", () => flushSave(true));
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushSave(true); });
 const markDay = () => { if (!P.days.includes(today())) { P.days.push(today()); save(); } };
 const streak = () => { let n = 0, d = today(); if (!P.days.includes(d)) d = addDays(d, -1); while (P.days.includes(d)) { n++; d = addDays(d, -1); } return n; };
 const steps = v => (P.steps[v] = P.steps[v] || {});
 // every part of a lesson; the progress ring counts these
-const PARTS = [["listen", "Listen"], ["words", "Keywords"], ["sent", "جمل"], ["chunks", "Chunks"], ["tenses", "Tenses"], ["sounds", "Pronunciation"], ["write", "Writing"], ["shadow", "Shadowing"]];
+const PARTS = [["listen", "Listen"], ["words", "Keywords"], ["sent", "جمل"], ["chunks", "Chunks"], ["tenses", "Tenses"], ["sounds", "Pronunciation"], ["speak", "Speaking"], ["write", "Writing"], ["shadow", "Shadowing"]];
 const progressOf = v => { const s = P.steps[v] || {}; return P.done[v] ? 1 : PARTS.filter(([k]) => s[k]).length / PARTS.length; };
 function step(v, k) { const s = steps(v); if (!s[k]) { s[k] = today(); markDay(); save(); drawChecklist(); }
   const all = ["listen", "words", "sent", "tenses", "write", "shadow"].every(x => steps(v)[x]);
@@ -59,6 +68,7 @@ function route() {
   document.querySelectorAll(".view").forEach(v => v.classList.add("hide"));
   if (name === "v" && arg) { $("view-lesson").classList.remove("hide"); openLesson(h.slice(2)); }
   else if (name === "words") { $("view-words").classList.remove("hide"); drawWords(); stopAll(); }
+  else if (name === "interview") { $("view-interview").classList.remove("hide"); drawInterview(); stopAll(); }
   else { $("view-home").classList.remove("hide"); if (name === "lv" && arg) { P.level = arg; save(); } drawHome(); stopAll(); }
   drawNav();
 }
@@ -103,7 +113,7 @@ function makePlayer(v) {
 const now = () => (player && player.getCurrentTime ? player.getCurrentTime() : 0);
 function seek(t, play = true) { if (!player || !player.seekTo) return; player.seekTo(Math.max(0, t), true); if (play) player.playVideo(); }
 function playSeg(s, e, done) { segEnd = e; onSegEnd = done || null; seek(s, true); }
-function stopAll() { try { player && player.pauseVideo && player.pauseVideo(); } catch {} stopMic(); }
+function stopAll() { try { player && player.pauseVideo && player.pauseVideo(); } catch {} stopMic(); stopAnswer(); }
 function startTick() {
   clearInterval(tick);
   tick = setInterval(() => {
@@ -182,7 +192,7 @@ async function openLesson(v) {
   if (curV !== v) return;
   if (PREP && PREP.title && meta.title === v) { $("l-title").textContent = PREP.title; $("l-src").textContent = PREP.level || ""; }
   const saved = P.steps[v] && P.steps[v].picked; if (saved && !picked.length) picked = saved.slice();
-  drawListen(); drawWordsTab(); drawShadow(); drawTenses(); drawWrite(); drawChunks(); drawSounds();
+  drawListen(); drawWordsTab(); drawShadow(); drawTenses(); drawWrite(); drawChunks(); drawSounds(); drawSpeak();
   startTick();
 }
 function nextVideo(v) { for (const l of LEVELS) { const i = l.videos.findIndex(x => x.v === v); if (i >= 0) return l.videos.slice(i + 1).find(x => !P.done[x.v]) || null; } return null; }
@@ -205,8 +215,9 @@ function showTab(t) {
   if (t === "shadow" && T && curLine >= 0 && curLine !== shIdx) { shIdx = curLine; drawShadow(); }
   if (t === "write" && T && curLine >= 0 && curLine !== wIdx && !/[A-Za-z]/.test($("ty-in")?.value || "")) { wIdx = curLine; drawWrite(); }
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
-  ["listen", "words", "chunks", "tenses", "sounds", "write", "shadow"].forEach(x => $("tab-" + x).classList.toggle("hide", x !== t));
+  ["listen", "words", "chunks", "tenses", "sounds", "speak", "write", "shadow"].forEach(x => $("tab-" + x).classList.toggle("hide", x !== t));
   if (t !== "shadow") stopMic();
+  if (t !== "speak") stopAnswer();
 }
 
 /* --- listen: transcript + keyword picking --- */
@@ -670,6 +681,139 @@ function startMic() {
   catch (e) { rec = null; toast("مقدرتش أفتح المايك"); }
 }
 function stopMic() { if (rec) { try { rec.stop(); } catch {} } }
+
+
+/* ---------- speaking: answer a question with your voice ---------- */
+// One recorder for the Speaking tab and the interview page. It keeps listening through short pauses.
+let ANS = null;
+function stopAnswer() { if (ANS) { ANS.want = false; try { ANS.rec.stop(); } catch {} } }
+function recorder(box, opts) {
+  // opts: { q, words: [], key, onSave(text, sec) }
+  box.innerHTML = `<div class="rec">
+      <button class="mic-big" type="button"><span class="dot"></span><b>اضغط واتكلم</b></button>
+      <div class="rec-info"><span class="rec-time en">0:00</span><span class="muted rec-hint">قول ٣–٥ جمل. مفيش مشكلة لو غلطت.</span></div>
+    </div>
+    <div class="heard en rec-live"></div>
+    <div class="rec-res"></div>`;
+  const btn = box.querySelector(".mic-big"), live = box.querySelector(".rec-live"), res = box.querySelector(".rec-res"), time = box.querySelector(".rec-time");
+  btn.onclick = () => ANS && ANS.box === box ? stopAnswer() : start();
+  function start() {
+    if (!SR) return toast("المايك بيشتغل في Chrome أو Edge بس");
+    stopMic(); stopAnswer(); try { player && player.pauseVideo && player.pauseVideo(); } catch {}
+    const st = { box, want: true, text: "", interim: "", t0: Date.now(), timer: null, rec: null };
+    ANS = st; res.innerHTML = ""; live.textContent = "بسمعك…";
+    btn.classList.add("on"); btn.querySelector("b").textContent = "خلصت ■";
+    st.timer = setInterval(() => { const s = (Date.now() - st.t0) / 1000; time.textContent = fmt(s); if (s > 120) stopAnswer(); }, 250);
+    const run = () => {
+      const r = new SR(); st.rec = r; r.lang = "en-US"; r.interimResults = true; r.continuous = true;
+      let base = st.text;
+      r.onresult = e => { let fin = "", int = ""; for (let i = 0; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += " " + t; else int += " " + t; }
+        st.text = (base + " " + fin).replace(/\s+/g, " ").trim(); st.interim = int.trim(); live.textContent = (st.text + " " + st.interim).trim() || "بسمعك…"; };
+      r.onerror = e => { if (e.error === "not-allowed") { st.want = false; toast("لازم تسمح للمتصفح يستخدم المايك"); } };
+      r.onend = () => { if (st.interim) { st.text = (st.text + " " + st.interim).trim(); st.interim = ""; }
+        if (st.want && ANS === st) { try { run(); return; } catch {} } finish(st); };
+      try { r.start(); } catch { finish(st); }
+    };
+    run();
+  }
+  function finish(st) {
+    clearInterval(st.timer); if (ANS === st) ANS = null;
+    btn.classList.remove("on"); btn.querySelector("b").textContent = "اضغط واتكلم";
+    const text = st.text.trim(), sec = Math.round((Date.now() - st.t0) / 1000);
+    if (!text) { live.textContent = "مسمعتش حاجة. اتكلم بصوت أعلى وقرّب من المايك."; return; }
+    live.textContent = "";
+    const n = text.split(/\s+/).length, wpm = Math.round(n / Math.max(1, sec) * 60);
+    const used = (opts.words || []).filter(w => norm(w).every(p => norm(text).includes(p)));
+    res.innerHTML = `<div class="ans"><div class="ans-text en">${esc(text)}</div>
+      <div class="ans-stats"><span><b>${n}</b> كلمة</span><span><b>${fmt(sec)}</b></span><span><b>${wpm}</b> كلمة/دقيقة</span>${(opts.words || []).length ? `<span><b>${used.length}/${opts.words.length}</b> من كلماتك</span>` : ""}</div>
+      <p class="muted">${n < 12 ? "حلو إنك بدأت! جرّب تقول جملتين كمان." : n < 35 ? "كويس جدًا! المرة الجاية زوّد تفاصيل: إمتى؟ فين؟ ليه؟" : "ممتاز! كلام كتير ومتوصّل 👏"}</p>
+      <div class="row"><button class="again">↺ سجّل تاني</button><button class="hear">🔊 اسمع كلامك</button><button class="btn red fixit">${AI === "free" ? "انسخ لـ Claude يصحّح" : "صحّح"}</button></div><div class="ans-fix"></div></div>`;
+    res.querySelector(".again").onclick = start;
+    res.querySelector(".hear").onclick = () => speak(text, 0.9);
+    res.querySelector(".fixit").onclick = async () => {
+      if (AI === "free") {
+        const msg = "صحّحلي الكلام ده. أنا قلته بصوتي (المايك كتبه، فممكن يكون فيه كلمات متسمعتش صح).\nالسؤال: " + opts.q + "\n\nاللي قلته:\n" + text + "\n\nعايز: ١) كلامي مصحّح. ٢) كل غلطة في سطر: ❌ الغلط → ✅ الصح: ليه، بالمصري. ٣) نسخة أحسن وأطبيعية بنفس مستوايا.";
+        return navigator.clipboard.writeText(msg).then(() => toast("اتنسخت! الصقها في شات Claude")).catch(() => window.prompt("انسخ:", msg));
+      }
+      const fx = res.querySelector(".ans-fix"); fx.innerHTML = '<p class="muted">بيصحّح…</p>';
+      try { fx.innerHTML = writeFixHTML(await api("/api/ai", { task: "writing", prompt: opts.q, text, words: opts.words || [], level: "A2" })); } catch (e) { fx.innerHTML = `<p>${esc(e.message)}</p>`; }
+    };
+    opts.onSave && opts.onSave(text, sec);
+  }
+}
+function speakPrompts() {
+  const list = (PREP && PREP.speaking || []).map(x => typeof x === "string" ? { q: x } : x);
+  list.push({ q: "What is this video about? Tell me in 3 or 4 sentences.", ar: "الفيديو بيتكلم عن إيه؟ قول ٣ أو ٤ جمل." });
+  (PREP && PREP.writing || []).forEach(x => list.push(typeof x === "string" ? { q: x } : x));
+  const pastHeavy = tenses && (tenses.tenses || [])[0] && /Past/.test(tenses.tenses[0].name);
+  list.push(pastHeavy ? { q: "Tell me about something that happened to you last week.", ar: "احكي عن حاجة حصلتلك الأسبوع اللي فات (بالماضي)." } : { q: "Tell me about your normal day at work.", ar: "احكي عن يوم شغلك العادي (بالمضارع)." });
+  list.push({ q: "What did you learn from this video? Would you tell a friend about it? Why?", ar: "اتعلمت إيه من الفيديو؟ تنصح صاحبك بيه؟ ليه؟" });
+  return list;
+}
+let spIdx = 0;
+function drawSpeak() {
+  const el = $("tab-speak"); if (!el) return;
+  const list = speakPrompts(); spIdx = Math.min(spIdx, list.length - 1); const it = list[spIdx];
+  const words = (picked.length ? picked : (PREP && PREP.words || []).map(w => w.word)).slice(0, 5);
+  const st = steps(curV || "x"); const hist = (st.speaking || []).slice().reverse();
+  el.innerHTML = `<div class="card speak">
+      <div class="row" style="justify-content:space-between"><span class="muted">سؤال ${spIdx + 1} من ${list.length}</span><div class="row"><button id="sp-prev">السابق</button><button id="sp-next">سؤال تاني</button></div></div>
+      <h3 class="en sp-q">${esc(it.q)}</h3>${it.ar ? `<div class="ar">${esc(it.ar)}</div>` : ""}
+      <div class="row" style="margin-top:8px"><button id="sp-hear">🔊 اسمع السؤال</button><button id="sp-slow">🐢 بالبطيء</button>${it.model ? '<button id="sp-model">💡 إجابة مثال</button>' : ""}</div>
+      ${it.model ? `<div class="fix en hide" id="sp-model-box">${esc(it.model)}</div>` : ""}
+      ${words.length ? `<div class="muted" style="margin-top:10px">حاول تستخدم:</div><div class="picked">${words.map(w => `<span class="wchip">${esc(w)}</span>`).join("")}</div>` : ""}
+      <div id="sp-rec"></div></div>
+    ${hist.length ? `<div class="card"><b>إجاباتك اللي فاتت</b>${hist.slice(0, 5).map(h => `<div class="hist"><div class="muted en" style="font-size:13px">${esc(h.q)}</div><div class="en">${esc(h.text)}</div><div class="muted" style="font-size:12px">${esc(h.at)} · ${fmt(h.sec || 0)}</div></div>`).join("")}</div>` : ""}`;
+  $("sp-prev").onclick = () => { stopAnswer(); spIdx = (spIdx - 1 + list.length) % list.length; drawSpeak(); };
+  $("sp-next").onclick = () => { stopAnswer(); spIdx = (spIdx + 1) % list.length; drawSpeak(); };
+  $("sp-hear").onclick = () => speak(it.q, 0.95); $("sp-slow").onclick = () => speak(it.q, 0.65);
+  if ($("sp-model")) $("sp-model").onclick = () => $("sp-model-box").classList.toggle("hide");
+  recorder($("sp-rec"), { q: it.q, words, onSave: (text, sec) => {
+    if (!curV) return; const s = steps(curV); s.speaking = (s.speaking || []).concat({ q: it.q, text, sec, at: today() }).slice(-20); save();
+    if (text.split(/\s+/).length >= 8) step(curV, "speak");
+  } });
+}
+
+/* ---------- job interview page ---------- */
+function drawIvProg() {
+  const D = window.ED_INTERVIEW, done = D.questions.filter(q => P.interview[q.id]).length, pct = Math.round(done * 100 / D.questions.length);
+  $("iv-prog").innerHTML = `<div class="prog-top"><b>اتدربت على ${done} من ${D.questions.length} سؤال</b><span>${pct}%</span></div><div class="prog-bar"><i style="width:${pct}%"></i></div>`;
+}
+function markIv(d, ok) {
+  d.classList.toggle("ok", ok); const i = [...d.parentNode.children].indexOf(d);
+  d.querySelector(".iv-n").textContent = ok ? "✓" : i + 1;
+  const b = d.querySelector(".iv-done"); b.classList.toggle("red", !ok); b.textContent = ok ? "✓ اتدربت عليه · رجّعه" : "✓ اتدربت على السؤال ده";
+  drawIvProg();
+}
+function drawInterview() {
+  const D = window.ED_INTERVIEW; if (!D) return;
+  P.interview = P.interview || {};
+  drawIvProg();
+  $("iv-star").innerHTML = `<b>${esc(D.star.title)}</b><div class="star-grid">${D.star.steps.map(([l, en, ar]) => `<div><span class="sl">${l}</span><b class="en">${en}</b><span>${esc(ar)}</span></div>`).join("")}</div>`;
+  $("iv-list").innerHTML = D.questions.map((q, i) => { const ok = P.interview[q.id];
+    let model = esc(q.model); (q.phrases || []).forEach(p => { const e = esc(p); model = model.replace(e, `<mark>${e}</mark>`); });
+    return `<details class="iv${ok ? " ok" : ""}" data-id="${esc(q.id)}"><summary><span class="iv-n">${ok ? "✓" : i + 1}</span><span class="iv-q"><b class="en">${esc(q.q)}</b><span class="muted">${esc(q.ar)}</span></span></summary>
+      <div class="iv-body">
+        <div class="fix">💡 ${esc(q.tip)}</div>
+        <div class="row"><button data-say="${esc(q.q)}">🔊 اسمع السؤال</button></div>
+        <h4>إجابة نموذجية ${q.story ? '<small class="muted">· القصة دي مثال: احكي موقف حقيقي حصلك</small>' : ""}</h4>
+        <div class="model en">${model}</div>
+        <div class="row"><button data-say="${esc(q.model)}">🔊 اسمع الإجابة</button><button data-slow="${esc(q.model)}">🐢 بالبطيء</button></div>
+        ${(q.phrases || []).length ? `<div class="muted" style="margin-top:8px">عبارات احفظها:</div><div class="picked">${q.phrases.map(p => `<span class="wchip">${esc(p)}</span>${starBtn(p, "من إجابة: " + q.ar, "chunk", q.model)}`).join("")}</div>` : ""}
+        <h4>جاوب انت بصوتك</h4><div class="iv-rec"></div>
+        <button class="btn ${ok ? "" : "red"} iv-done">${ok ? "✓ اتدربت عليه · رجّعه" : "✓ اتدربت على السؤال ده"}</button>
+      </div></details>`; }).join("");
+  $("iv-list").querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => {
+    if (!d.open) { stopAnswer(); return; }
+    const q = D.questions.find(x => x.id === d.dataset.id); const box = d.querySelector(".iv-rec");
+    if (!box.dataset.ready) { box.dataset.ready = 1; recorder(box, { q: q.q, words: q.phrases || [], onSave: () => { if (!P.interview[q.id]) { P.interview[q.id] = today(); markDay(); save(); markIv(d, true); } } }); }
+  }));
+  $("iv-list").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.say) speak(b.dataset.say, 0.92); else if (b.dataset.slow) speak(b.dataset.slow, 0.65);
+    else if (b.classList.contains("iv-done")) { const d = b.closest("details"), id = d.dataset.id; if (P.interview[id]) delete P.interview[id]; else { P.interview[id] = today(); markDay(); } save(); markIv(d, !!P.interview[id]); }
+  };
+}
 
 /* ---------- words page: list + review cards ---------- */
 const KIND = { word: "كلمة", chunk: "Chunk", sound: "نطق" };

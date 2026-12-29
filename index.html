@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>English Daily</title>
 <meta name="theme-color" content="#ef233c">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="English Daily">
 <script>try{const t=localStorage.getItem("edTheme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
@@ -13,8 +19,9 @@
 <body>
 <div id="file-note" class="filenote hide">فاتح الملف مباشرة. لو الفيديو مش بيشتغل: افتح الفولدر في VS Code ودوس <b>Go Live</b> (Live Server)، أو افتحه من GitHub Pages.</div>
 <header>
-  <a class="brand" href="#home"><i></i><span>English <b>Daily</b></span></a>
+  <a class="brand" href="#home"><img src="icon.svg" alt="" width="34" height="34"><span>English <b>Daily</b></span></a>
   <nav id="levels"></nav>
+  <a class="navlink" href="#interview">💼 الإنترفيو</a>
   <a class="navlink" href="#words">⭐ كلماتي</a>
   <button class="theme" id="theme" title="Dark / Light" aria-label="غيّر الألوان"><span>🌙</span></button>
 </header>
@@ -42,8 +49,9 @@
     <div><b>3</b><span>Chunks</span>عبارات جاهزة من الفيديو.</div>
     <div><b>4</b><span>Tenses</span>الأزمنة بأمثلة من الفيديو.</div>
     <div><b>5</b><span>Pronunciation</span>النطق والكلام المتوصّل.</div>
-    <div><b>6</b><span>Writing</span>اكتب فوق الجملة وفقرة صغيرة.</div>
-    <div><b>7</b><span>Shadowing</span>قول ورا الفيديو، والمايك بيصحّح.</div>
+    <div><b>6</b><span>Speaking</span>جاوب على سؤال بصوتك.</div>
+    <div><b>7</b><span>Writing</span>اكتب فوق الجملة وفقرة صغيرة.</div>
+    <div><b>8</b><span>Shadowing</span>قول ورا الفيديو، والمايك بيصحّح.</div>
   </section>
   <h2 id="lv-title"></h2>
   <p class="muted" id="lv-about"></p>
@@ -80,6 +88,7 @@
         <button data-t="chunks">Chunks</button>
         <button data-t="tenses">Tenses</button>
         <button data-t="sounds">Pronunciation</button>
+        <button data-t="speak">Speaking</button>
         <button data-t="write">Writing</button>
         <button data-t="shadow">Shadowing</button>
       </div>
@@ -88,10 +97,18 @@
       <div id="tab-tenses" class="tab hide"></div>
       <div id="tab-chunks" class="tab hide"></div>
       <div id="tab-sounds" class="tab hide"></div>
+      <div id="tab-speak" class="tab hide"></div>
       <div id="tab-write" class="tab hide"></div>
       <div id="tab-shadow" class="tab hide"></div>
     </div>
   </div>
+</main>
+
+<main id="view-interview" class="view hide">
+  <div class="w-head"><div><h2>💼 تدريب الإنترفيو</h2><p class="muted">أسئلة الإنترفيو لوظيفة Forward Deployed Engineer. اسمع السؤال، شوف الإجابة النموذجية، وبعدين جاوب انت بصوتك. غيّر اللي بين [ ] بمعلوماتك.</p></div></div>
+  <div class="checklist" id="iv-prog"></div>
+  <div class="card star-card" id="iv-star"></div>
+  <div id="iv-list"></div>
 </main>
 
 <main id="view-words" class="view hide">
@@ -114,6 +131,7 @@
 <script src="engine.js"></script>
 <script src="localapi.js"></script>
 <script src="https://www.youtube.com/iframe_api"></script>
+<script src="interview.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
