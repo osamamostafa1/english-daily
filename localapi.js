@@ -24,7 +24,9 @@
         set("tr:" + body.v, t); return t;
       }
       const v = q("v");
-      const t = get("tr:" + v, null) || ((window.ED_TRANSCRIPTS || {})[v] ? { v, manual: true, lines: window.ED_TRANSCRIPTS[v] } : null);
+      const les = get("lesson:" + v, null) || (window.ED_LESSONS || {})[v];
+      const t = get("tr:" + v, null) || ((window.ED_TRANSCRIPTS || {})[v] ? { v, manual: true, lines: window.ED_TRANSCRIPTS[v] } : null)
+        || (les && Array.isArray(les.transcript) && les.transcript.length ? { v, manual: true, lines: les.transcript } : null);
       if (!t) fail("مفيش transcript للفيديو ده لسه"); return t;
     }
     if (p === "/api/lesson") {
