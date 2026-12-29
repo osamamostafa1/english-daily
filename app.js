@@ -375,13 +375,14 @@ function speak(text, rate = 0.9) {
   speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = rate; if (VOICE) u.voice = VOICE; speechSynthesis.speak(u);
 }
 // say one short phrase into the mic and check it
-function sayCheck(target, out) {
-  if (!SR) return toast("المايك بيشتغل في Chrome أو Edge بس");
+async function sayCheck(target, out) {
+  if (!SR) return micMsg(out, "browser");
   stopMic(); try { player.pauseVideo(); } catch {}
+  const stream = await ensureMic(out); if (!stream) return; if (stream !== "ok") stream.getTracks().forEach(t => t.stop());
   const r = new SR(); r.lang = "en-US"; r.interimResults = true; r.continuous = false;
   out.innerHTML = '<span class="muted">بسمعك… قول: </span><b class="en">' + esc(target) + "</b>"; let heard = "";
   r.onresult = e => { heard = [...e.results].map(x => x[0].transcript).join(" "); out.innerHTML = '<span class="muted">سمعتك: </span><span class="en">' + esc(heard) + "</span>"; };
-  r.onerror = e => { if (e.error === "not-allowed") toast("لازم تسمح للمتصفح يستخدم المايك"); };
+  r.onerror = e => { srError(e, out); };
   r.onend = () => { if (!heard) { out.innerHTML = '<span class="muted">مسمعتش حاجة، جرّب تاني بصوت أعلى.</span>'; return; }
     const { A } = align(norm(target), norm(heard)); const sc = Math.round(A.size * 100 / Math.max(1, norm(target).length));
     out.innerHTML = `<span class="score">${sc}%</span> <span class="en">${esc(heard)}</span> ${sc >= 100 ? "✓ ممتاز" : sc >= 60 ? "قريب، جرّب تاني" : "اسمع 🔊 الأول وجرّب"}`; };
@@ -599,6 +600,7 @@ const writeFixHTML = r => r.manual ? "" : `<div class="fix ${r.score >= 80 ? "go
   <div class="en" style="margin-top:6px;white-space:pre-wrap"><b>${esc(r.corrected || "")}</b></div>${(r.notes || []).map(n => `<div>• ${esc(n)}</div>`).join("")}</div>`;
 
 /* --- shadowing --- */
+function drawShadowHistory() { if (!T || !T.lines[shIdx]) return; const line = T.lines[shIdx].text; drawRecList($("sh-hist"), "تسجيلاتك للسطر ده", r => r.kind === "shadow" && r.v === curV && r.q === line); }
 let shIdx = 0, rec = null, shScores = {};
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 // normalize text so "42" = "forty two", "I'm" = "I am", "Dr." = "doctor"
@@ -642,6 +644,7 @@ function drawShadow() {
   $("sh-next").onclick = () => { stopMic(); shIdx = Math.min(T.lines.length - 1, shIdx + 1); drawShadow(); };
   $("sh-auto").onchange = e => localStorage.setItem("shAuto", e.target.checked ? "1" : "0");
   if (shScores[shIdx] != null) $("sh-res").innerHTML = `<span class="muted">آخر درجة: ${shScores[shIdx]}%</span>`;
+  el.insertAdjacentHTML("beforeend", '<div id="sh-hist"></div>'); drawShadowHistory();
 }
 function playLine(_, after) {
   const l = T.lines[shIdx];
@@ -659,9 +662,12 @@ function markWords(heard) {
   spans.forEach(s => { const parts = norm(s.textContent); if (!parts.length) return; const hit = parts.every((_, q) => ok.has(k + q)); s.classList.toggle("ok", hit); s.dataset.k = k; k += parts.length; });
   return m ? Math.round(ok.size * 100 / m) : 0;
 }
-function startMic() {
-  if (!SR) return toast("المايك بيشتغل في Chrome أو Edge بس");
+async function startMic() {
+  if (!SR) return micMsg($("sh-res"), "browser");
   stopMic(); try { player.pauseVideo(); } catch {}
+  const stream = await ensureMic($("sh-res")); if (!stream) return;
+  const voice = voiceRecorder(stream), lineNow = shIdx;
+  const endStream = () => { if (stream !== "ok") stream.getTracks().forEach(t => t.stop()); };
   const r = rec = new SR(); rec.lang = "en-US"; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 1;
   let finalText = "", lastAll = "";
   const nWords = norm(T.lines[shIdx].text).length;
@@ -672,16 +678,98 @@ function startMic() {
   rec.onresult = e => { let fin = "", interim = ""; for (let i = 0; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += " " + t; else interim += " " + t; }
     finalText = fin; lastAll = (fin + " " + interim).trim(); $("heard").textContent = "سمعتك بتقول: " + lastAll;
     const sc = markWords(lastAll); quiet(sc >= 100 ? 600 : 2200); };
-  rec.onerror = e => { if (e.error === "not-allowed") toast("لازم تسمح للمتصفح يستخدم المايك"); else if (e.error !== "no-speech" && e.error !== "aborted") toast("مشكلة في المايك: " + e.error); };
-  rec.onend = () => { clearTimeout(silence); clearTimeout(hardStop); if (rec !== r) return; const b = $("sh-mic"); if (b) { b.classList.remove("on"); b.textContent = "🎙 قول السطر"; } const heard = (finalText.trim() || lastAll).trim(); rec = null; if (!heard) { $("heard").textContent = "مسمعتش حاجة. دوس 🎙 وقول السطر بصوت عالي."; return; }
+  rec.onerror = e => { if (!srError(e, $("sh-res")) && e.error !== "no-speech" && e.error !== "aborted") toast("مشكلة في المايك: " + e.error); };
+  rec.onend = () => { clearTimeout(silence); clearTimeout(hardStop);
+    (voice ? voice.stop() : Promise.resolve(null)).then(rv => { endStream(); const url = rv && rv.url;
+      if (rv && (finalText.trim() || lastAll)) keepVoice(rv, { kind: "shadow", v: curV, title: lessonTitle(curV), q: T.lines[lineNow].text, text: (finalText.trim() || lastAll).trim(), score: shScores[lineNow] ?? null, t: T.lines[lineNow].s });
+      if (!url || shIdx !== lineNow || !$("sh-voice")) return;
+      $("sh-voice").innerHTML = `<div class="myvoice"><b>🎧 صوتك انت:</b><audio controls preload="auto" src="${url}" id="sh-audio"></audio><button id="sh-cmp">🔁 الأصل وبعده صوتك</button></div>`;
+      fixDuration($("sh-audio"));
+      $("sh-cmp").onclick = () => { const l = T.lines[lineNow]; playSeg(l.s, l.e, () => { const a = $("sh-audio"); if (a) { a.currentTime = 0; a.play().catch(() => {}); } }); };
+    });
+    if (rec !== r) return; const b = $("sh-mic"); if (b) { b.classList.remove("on"); b.textContent = "🎙 قول السطر"; } const heard = (finalText.trim() || lastAll).trim(); rec = null; if (!heard) { $("heard").textContent = "مسمعتش حاجة. دوس 🎙 وقول السطر بصوت عالي."; return; }
     const sc = markWords(heard); document.querySelectorAll("#sh-line .sw").forEach(s => { if (!s.classList.contains("ok") && norm(s.textContent).length) s.classList.add("miss"); });
-    shScores[shIdx] = sc; $("sh-res").innerHTML = `<span class="score">${sc}%</span> <span>${sc >= 85 ? "ممتاز! روح للي بعده." : sc >= 60 ? "كويس، جرّب تاني وركّز على الأحمر." : "اسمعه تاني بالبطيء وجرّب."}</span>`;
+    shScores[shIdx] = sc; $("sh-res").innerHTML = `<span class="score">${sc}%</span> <span>${sc >= 85 ? "ممتاز! روح للي بعده." : sc >= 60 ? "كويس، جرّب تاني وركّز على الأحمر." : "اسمعه تاني بالبطيء وجرّب."}</span><div id="sh-voice"></div>`;
     const good = Object.values(shScores).filter(x => x >= 70).length; if (good >= 3) step(curV, "shadow"); };
   try { rec.start(); const b = $("sh-mic"); b.classList.add("on"); b.textContent = "■ خلصت"; $("heard").textContent = "بسمعك…"; document.querySelectorAll("#sh-line .sw").forEach(s => s.classList.remove("ok", "miss")); }
   catch (e) { rec = null; toast("مقدرتش أفتح المايك"); }
 }
 function stopMic() { if (rec) { try { rec.stop(); } catch {} } }
 
+
+
+/* ---------- microphone: permission, clear errors, level meter ---------- */
+const MIC_HELP = {
+  denied: "المتصفح مانع المايك. دوس على علامة 🔒 (أو ⓘ) جنب اللينك فوق ← Microphone ← Allow، وبعدين اعمل Refresh للصفحة.",
+  nomic: "مفيش مايك متوصل بالجهاز. وصّل سماعة بمايك أو اتأكد إن المايك شغال من إعدادات الجهاز.",
+  network: "التعرّف على الكلام في Chrome محتاج نت (الصوت بيتبعت لجوجل). اتأكد إن النت شغال وجرّب تاني.",
+  browser: "المايك بيشتغل في Chrome أو Edge بس. افتح الموقع في واحد منهم.",
+  busy: "المايك مستخدم في برنامج تاني (زي Zoom أو Teams). اقفله وجرّب تاني."
+};
+const micMsg = (el, k) => { const t = MIC_HELP[k] || k; if (el) el.innerHTML = `<div class="mic-help">🎙 ${esc(t)}</div>`; toast(t, 7000); };
+// ask for the mic once (shows Chrome's Allow prompt), and give back the stream for the level meter
+async function ensureMic(out) {
+  if (!SR) { micMsg(out, "browser"); return null; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return "ok";
+  try { return await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) {
+    const n = e && e.name;
+    micMsg(out, n === "NotAllowedError" || n === "SecurityError" ? "denied" : n === "NotFoundError" || n === "OverconstrainedError" ? "nomic" : n === "NotReadableError" ? "busy" : "denied");
+    return null;
+  }
+}
+function levelMeter(stream, bar) {
+  if (!stream || stream === "ok" || !bar) return () => {};
+  try {
+    const ac = new (window.AudioContext || window.webkitAudioContext)(); const an = ac.createAnalyser(); an.fftSize = 512;
+    ac.createMediaStreamSource(stream).connect(an); const d = new Uint8Array(an.fftSize); let raf;
+    const tick = () => { an.getByteTimeDomainData(d); let m = 0; for (const v of d) m = Math.max(m, Math.abs(v - 128)); bar.style.width = Math.min(100, m * 1.6) + "%"; raf = requestAnimationFrame(tick); };
+    tick();
+    return () => { cancelAnimationFrame(raf); try { ac.close(); } catch {} stream.getTracks().forEach(t => t.stop()); bar.style.width = "0"; };
+  } catch { return () => { try { stream.getTracks().forEach(t => t.stop()); } catch {} }; }
+}
+// record your own voice from the mic stream, so you can listen to it after
+function voiceRecorder(stream) {
+  if (!stream || stream === "ok" || !window.MediaRecorder) return null;
+  try {
+    const type = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || "";
+    const mr = new MediaRecorder(stream, type ? { mimeType: type } : undefined), parts = [];
+    mr.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
+    mr.start();
+    const done = () => { if (!parts.length) return null; const blob = new Blob(parts, { type: mr.mimeType || "audio/webm" }); return { blob, url: URL.createObjectURL(blob) }; };
+    return { stop: () => new Promise(ok => { if (mr.state === "inactive") return ok(done());
+      mr.onstop = () => ok(done()); try { mr.stop(); } catch { ok(null); } }) };
+  } catch { return null; }
+}
+/* ---------- saved recordings (IndexedDB, on this device) ---------- */
+const VDB = (() => {
+  let dbp = null;
+  const open = () => dbp || (dbp = new Promise((ok, bad) => { if (!window.indexedDB) return bad(new Error("no idb"));
+    const r = indexedDB.open("english-daily-voice", 1);
+    r.onupgradeneeded = () => { const st = r.result.createObjectStore("rec", { keyPath: "id", autoIncrement: true }); st.createIndex("v", "v"); };
+    r.onsuccess = () => ok(r.result); r.onerror = () => bad(r.error); }));
+  const tx = async (mode, fn) => { const db = await open(); return new Promise((ok, bad) => { const t = db.transaction("rec", mode), st = t.objectStore("rec"); const out = fn(st); t.oncomplete = () => ok(out && out.result !== undefined ? out.result : out); t.onerror = () => bad(t.error); }); };
+  return {
+    add: rec => tx("readwrite", st => st.add(rec)),
+    all: () => tx("readonly", st => st.getAll()),
+    del: id => tx("readwrite", st => st.delete(id)),
+    clear: () => tx("readwrite", st => st.clear())
+  };
+})();
+const lessonTitle = v => (PREP && PREP.title && curV === v ? PREP.title : (findVideo(v) || {}).title) || v || "";
+function keepVoice(rec, meta) {
+  if (!rec || !rec.blob) return;
+  const d = new Date();
+  VDB.add({ ...meta, blob: rec.blob, type: rec.blob.type, size: rec.blob.size, at: d.toISOString(), day: today(), time: String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0") })
+    .then(() => { if (meta.kind === "speak") drawSpeakHistory(); else if (meta.kind === "shadow") drawShadowHistory(); else if (meta.kind === "interview") drawIvHistory(meta.q); })
+    .catch(() => toast("مقدرتش أحفظ التسجيل على الجهاز ده"));
+}
+// a delete button that asks once: first click "متأكد؟", second click deletes
+function confirmBtn(b, fn) { if (b.dataset.sure) { fn(); return; } b.dataset.sure = 1; const old = b.textContent; b.textContent = "متأكد؟ دوس تاني"; b.classList.add("sure"); setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = old; b.classList.remove("sure"); } }, 3000); }
+
+// Chrome's recorded webm has no length until played: seek far to make it show the real length
+function fixDuration(a) { if (!a) return; a.addEventListener("loadedmetadata", () => { if (a.duration === Infinity || isNaN(a.duration)) { a.currentTime = 1e101; a.addEventListener("timeupdate", function f() { a.removeEventListener("timeupdate", f); a.currentTime = 0; }); } }, { once: true }); }
+const srError = (e, out) => { const k = e.error; if (k === "not-allowed" || k === "service-not-allowed") { micMsg(out, "denied"); return true; } if (k === "audio-capture") { micMsg(out, "nomic"); return true; } if (k === "network") { micMsg(out, "network"); return true; } return false; };
 
 /* ---------- speaking: answer a question with your voice ---------- */
 // One recorder for the Speaking tab and the interview page. It keeps listening through short pauses.
@@ -691,16 +779,19 @@ function recorder(box, opts) {
   // opts: { q, words: [], key, onSave(text, sec) }
   box.innerHTML = `<div class="rec">
       <button class="mic-big" type="button"><span class="dot"></span><b>اضغط واتكلم</b></button>
-      <div class="rec-info"><span class="rec-time en">0:00</span><span class="muted rec-hint">قول ٣–٥ جمل. مفيش مشكلة لو غلطت.</span></div>
+      <div class="rec-info"><span class="rec-time en">0:00</span><span class="muted rec-hint">قول ٣–٥ جمل. مفيش مشكلة لو غلطت.</span><span class="meter" title="لو الشريط ده بيتحرك وانت بتتكلم، يبقى المايك شغال"><i></i></span></div>
     </div>
     <div class="heard en rec-live"></div>
     <div class="rec-res"></div>`;
   const btn = box.querySelector(".mic-big"), live = box.querySelector(".rec-live"), res = box.querySelector(".rec-res"), time = box.querySelector(".rec-time");
   btn.onclick = () => ANS && ANS.box === box ? stopAnswer() : start();
-  function start() {
-    if (!SR) return toast("المايك بيشتغل في Chrome أو Edge بس");
+  async function start() {
     stopMic(); stopAnswer(); try { player && player.pauseVideo && player.pauseVideo(); } catch {}
-    const st = { box, want: true, text: "", interim: "", t0: Date.now(), timer: null, rec: null };
+    res.innerHTML = ""; live.textContent = "بيفتح المايك…";
+    const stream = await ensureMic(res); if (!stream) { live.textContent = ""; return; }
+    const st = { box, want: true, text: "", interim: "", t0: Date.now(), timer: null, rec: null, restarts: 0, failed: false };
+    st.voice = voiceRecorder(stream);
+    st.stopMeter = levelMeter(stream, box.querySelector(".meter i"));
     ANS = st; res.innerHTML = ""; live.textContent = "بسمعك…";
     btn.classList.add("on"); btn.querySelector("b").textContent = "خلصت ■";
     st.timer = setInterval(() => { const s = (Date.now() - st.t0) / 1000; time.textContent = fmt(s); if (s > 120) stopAnswer(); }, 250);
@@ -709,25 +800,31 @@ function recorder(box, opts) {
       let base = st.text;
       r.onresult = e => { let fin = "", int = ""; for (let i = 0; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += " " + t; else int += " " + t; }
         st.text = (base + " " + fin).replace(/\s+/g, " ").trim(); st.interim = int.trim(); live.textContent = (st.text + " " + st.interim).trim() || "بسمعك…"; };
-      r.onerror = e => { if (e.error === "not-allowed") { st.want = false; toast("لازم تسمح للمتصفح يستخدم المايك"); } };
+      r.onerror = e => { if (srError(e, res)) { st.want = false; st.failed = true; } };
       r.onend = () => { if (st.interim) { st.text = (st.text + " " + st.interim).trim(); st.interim = ""; }
-        if (st.want && ANS === st) { try { run(); return; } catch {} } finish(st); };
+        if (st.want && ANS === st && st.restarts++ < 60) { setTimeout(() => { if (st.want && ANS === st) { try { run(); } catch { finish(st); } } else finish(st); }, 120); return; } finish(st); };
       try { r.start(); } catch { finish(st); }
     };
     run();
   }
   function finish(st) {
+    if (st.done) return; st.done = true;
     clearInterval(st.timer); if (ANS === st) ANS = null;
+    const voiceP = st.voice ? st.voice.stop() : Promise.resolve(null);
+    voiceP.then(() => st.stopMeter && st.stopMeter());
     btn.classList.remove("on"); btn.querySelector("b").textContent = "اضغط واتكلم";
     const text = st.text.trim(), sec = Math.round((Date.now() - st.t0) / 1000);
-    if (!text) { live.textContent = "مسمعتش حاجة. اتكلم بصوت أعلى وقرّب من المايك."; return; }
+    if (!text) { live.textContent = st.failed ? "" : "مسمعتش حاجة. اتكلم بصوت أعلى وقرّب من المايك (لو الشريط الأحمر مكانش بيتحرك، المايك مش واصل له صوت)."; return; }
     live.textContent = "";
     const n = text.split(/\s+/).length, wpm = Math.round(n / Math.max(1, sec) * 60);
     const used = (opts.words || []).filter(w => norm(w).every(p => norm(text).includes(p)));
     res.innerHTML = `<div class="ans"><div class="ans-text en">${esc(text)}</div>
       <div class="ans-stats"><span><b>${n}</b> كلمة</span><span><b>${fmt(sec)}</b></span><span><b>${wpm}</b> كلمة/دقيقة</span>${(opts.words || []).length ? `<span><b>${used.length}/${opts.words.length}</b> من كلماتك</span>` : ""}</div>
       <p class="muted">${n < 12 ? "حلو إنك بدأت! جرّب تقول جملتين كمان." : n < 35 ? "كويس جدًا! المرة الجاية زوّد تفاصيل: إمتى؟ فين؟ ليه؟" : "ممتاز! كلام كتير ومتوصّل 👏"}</p>
-      <div class="row"><button class="again">↺ سجّل تاني</button><button class="hear">🔊 اسمع كلامك</button><button class="btn red fixit">${AI === "free" ? "انسخ لـ Claude يصحّح" : "صحّح"}</button></div><div class="ans-fix"></div></div>`;
+      <div class="ans-audio"></div>
+      <div class="row"><button class="again">↺ سجّل تاني</button><button class="hear">🔊 اسمعه بنطق صح</button><button class="btn red fixit">${AI === "free" ? "انسخ لـ Claude يصحّح" : "صحّح"}</button></div><div class="ans-fix"></div></div>`;
+    voiceP.then(r => { const a = res.querySelector(".ans-audio"); if (a && r) { a.innerHTML = `<div class="myvoice"><b>🎧 صوتك انت:</b><audio controls preload="auto" src="${r.url}"></audio><span class="muted" style="font-size:13px">✓ اتحفظ تحت</span></div>`; fixDuration(a.querySelector("audio")); }
+      keepVoice(r, { kind: opts.kind || "speak", v: opts.v === undefined ? curV : opts.v, title: opts.title || lessonTitle(curV), q: opts.q, text, sec }); });
     res.querySelector(".again").onclick = start;
     res.querySelector(".hear").onclick = () => speak(text, 0.9);
     res.querySelector(".fixit").onclick = async () => {
@@ -763,18 +860,74 @@ function drawSpeak() {
       ${it.model ? `<div class="fix en hide" id="sp-model-box">${esc(it.model)}</div>` : ""}
       ${words.length ? `<div class="muted" style="margin-top:10px">حاول تستخدم:</div><div class="picked">${words.map(w => `<span class="wchip">${esc(w)}</span>`).join("")}</div>` : ""}
       <div id="sp-rec"></div></div>
-    ${hist.length ? `<div class="card"><b>إجاباتك اللي فاتت</b>${hist.slice(0, 5).map(h => `<div class="hist"><div class="muted en" style="font-size:13px">${esc(h.q)}</div><div class="en">${esc(h.text)}</div><div class="muted" style="font-size:12px">${esc(h.at)} · ${fmt(h.sec || 0)}</div></div>`).join("")}</div>` : ""}`;
+    <div id="sp-hist"></div>`;
   $("sp-prev").onclick = () => { stopAnswer(); spIdx = (spIdx - 1 + list.length) % list.length; drawSpeak(); };
   $("sp-next").onclick = () => { stopAnswer(); spIdx = (spIdx + 1) % list.length; drawSpeak(); };
   $("sp-hear").onclick = () => speak(it.q, 0.95); $("sp-slow").onclick = () => speak(it.q, 0.65);
   if ($("sp-model")) $("sp-model").onclick = () => $("sp-model-box").classList.toggle("hide");
+  drawSpeakHistory();
   recorder($("sp-rec"), { q: it.q, words, onSave: (text, sec) => {
     if (!curV) return; const s = steps(curV); s.speaking = (s.speaking || []).concat({ q: it.q, text, sec, at: today() }).slice(-20); save();
     if (text.split(/\s+/).length >= 8) step(curV, "speak");
   } });
 }
 
+let URLS = []; const freeURLs = () => { URLS.forEach(u => URL.revokeObjectURL(u)); URLS = []; };
+const audioOf = r => { const u = URL.createObjectURL(r.blob); URLS.push(u); return `<audio controls preload="metadata" src="${u}"></audio>`; };
+const KINDV = { speak: "Speaking", interview: "Interview", shadow: "Shadowing" };
+function voiceCard(r, withTitle) {
+  return `<div class="vrec" data-id="${r.id}"><div class="vtop"><span class="kind k-${esc(r.kind)}">${KINDV[r.kind] || ""}</span>${r.score != null ? `<span class="vscore">${r.score}%</span>` : ""}<span class="muted">${esc(r.day)} · ${esc(r.time || "")}${r.sec ? " · " + fmt(r.sec) : ""}</span><button class="vdel" title="امسح">🗑</button></div>
+    ${withTitle ? `<div class="vtitle">${r.v ? `<a href="#v-${esc(r.v)}">${esc(r.title || r.v)}</a>` : esc(r.title || "")}</div>` : ""}
+    ${r.q ? `<div class="vq en">${esc(r.q)}</div>` : ""}${r.text ? `<div class="vtext en">🗣 ${esc(r.text)}</div>` : ""}${audioOf(r)}</div>`;
+}
+function bindVoiceCards(el, after) {
+  el.querySelectorAll(".vrec audio").forEach(fixDuration);
+  el.onclick = e => { const b = e.target.closest(".vdel"); if (!b) return; const id = +b.closest(".vrec").dataset.id;
+    confirmBtn(b, () => VDB.del(id).then(() => { toast("التسجيل اتمسح"); after(); })); };
+}
+// saved recordings shown right where they were made (speaking tab, shadowing line, interview question)
+async function drawRecList(el, title, test) {
+  if (!el) return; let list = [];
+  try { list = (await VDB.all()).filter(test).reverse(); } catch {}
+  if (!el.isConnected) return;
+  const showAll = el.dataset.all === "1", items = showAll ? list : list.slice(0, 5);
+  el.innerHTML = list.length ? `<div class="recs"><div class="row" style="justify-content:space-between"><b>🎧 ${esc(title)} (${list.length})</b>${list.length > 1 ? '<button class="vdel-all">🗑 امسحهم كلهم</button>' : ""}</div>
+    ${items.map(r => voiceCard(r, false)).join("")}${list.length > 5 ? `<button class="vmore">${showAll ? "أقل" : "اعرض الكل (" + list.length + ")"}</button>` : ""}</div>` : "";
+  const redraw = () => drawRecList(el, title, test);
+  bindVoiceCards(el, redraw);
+  const all = el.querySelector(".vdel-all"); if (all) all.onclick = e => { e.stopPropagation(); confirmBtn(all, () => Promise.all(list.map(r => VDB.del(r.id))).then(() => { toast("اتمسحوا"); redraw(); })); };
+  const more = el.querySelector(".vmore"); if (more) more.onclick = e => { e.stopPropagation(); el.dataset.all = showAll ? "0" : "1"; redraw(); };
+}
+// "your past answers" in the Speaking tab: recordings with audio, plus older answers saved as text only
+async function drawSpeakHistory() {
+  const el = $("sp-hist"); if (!el || !curV) return; let recs = [];
+  try { recs = (await VDB.all()).filter(r => r.kind === "speak" && r.v === curV); } catch {}
+  if (!el.isConnected) return;
+  const st = steps(curV), texts = new Set(recs.map(r => r.text));
+  const old = (st.speaking || []).map((h, i) => ({ ...h, i })).filter(h => !texts.has(h.text));
+  const items = recs.map(r => ({ r, at: r.at })).concat(old.map(h => ({ h, at: h.at || "" }))).sort((a, b) => String(b.at).localeCompare(String(a.at)));
+  if (!items.length) { el.innerHTML = ""; return; }
+  const showAll = el.dataset.all === "1", shown = showAll ? items : items.slice(0, 6);
+  el.innerHTML = `<div class="card"><div class="row" style="justify-content:space-between"><b>إجاباتك اللي فاتت (${items.length})</b>${items.length > 1 ? '<button class="vdel-all">🗑 امسحهم كلهم</button>' : ""}</div>
+    ${shown.map(x => x.r ? voiceCard(x.r, false) : `<div class="vrec" data-old="${x.h.i}"><div class="vtop"><span class="kind k-speak">Speaking</span><span class="muted">${esc(x.h.at || "")}${x.h.sec ? " · " + fmt(x.h.sec) : ""} · من غير صوت (اتسجلت قبل التحديث)</span><button class="vdel" title="امسح">🗑</button></div>${x.h.q ? `<div class="vq en">${esc(x.h.q)}</div>` : ""}<div class="vtext en">🗣 ${esc(x.h.text)}</div></div>`).join("")}
+    ${items.length > 6 ? `<button class="vmore">${showAll ? "أقل" : "اعرض الكل (" + items.length + ")"}</button>` : ""}</div>`;
+  el.querySelectorAll(".vrec audio").forEach(fixDuration);
+  const dropOld = idx => { st.speaking = (st.speaking || []).filter((_, k) => !idx.includes(k)); save(); };
+  el.onclick = e => {
+    const b = e.target.closest("button"); if (!b) return; e.stopPropagation();
+    if (b.classList.contains("vmore")) { el.dataset.all = showAll ? "0" : "1"; drawSpeakHistory(); return; }
+    if (b.classList.contains("vdel-all")) { confirmBtn(b, () => { dropOld(old.map(h => h.i)); st.speaking = (st.speaking || []).filter(h => !texts.has(h.text)); save(); Promise.all(recs.map(r => VDB.del(r.id))).then(() => { toast("اتمسحوا"); drawSpeakHistory(); }); }); return; }
+    if (b.classList.contains("vdel")) { const card = b.closest(".vrec");
+      confirmBtn(b, () => { if (card.dataset.old != null) { dropOld([+card.dataset.old]); toast("اتمسحت"); drawSpeakHistory(); }
+        else { const id = +card.dataset.id, r = recs.find(x => x.id === id); if (r) { st.speaking = (st.speaking || []).filter(h => h.text !== r.text); save(); } VDB.del(id).then(() => { toast("التسجيل اتمسح"); drawSpeakHistory(); }); } }); }
+  };
+}
 /* ---------- job interview page ---------- */
+function drawIvHistory(qText) {
+  const D = window.ED_INTERVIEW; const q = D && D.questions.find(x => x.q === qText); if (!q) return;
+  const d = $("iv-list") && $("iv-list").querySelector(`details[data-id="${q.id}"]`); if (!d) return;
+  drawRecList(d.querySelector(".iv-hist"), "إجاباتك اللي فاتت", r => r.kind === "interview" && r.q === qText);
+}
 function drawIvProg() {
   const D = window.ED_INTERVIEW, done = D.questions.filter(q => P.interview[q.id]).length, pct = Math.round(done * 100 / D.questions.length);
   $("iv-prog").innerHTML = `<div class="prog-top"><b>اتدربت على ${done} من ${D.questions.length} سؤال</b><span>${pct}%</span></div><div class="prog-bar"><i style="width:${pct}%"></i></div>`;
@@ -800,13 +953,14 @@ function drawInterview() {
         <div class="model en">${model}</div>
         <div class="row"><button data-say="${esc(q.model)}">🔊 اسمع الإجابة</button><button data-slow="${esc(q.model)}">🐢 بالبطيء</button></div>
         ${(q.phrases || []).length ? `<div class="muted" style="margin-top:8px">عبارات احفظها:</div><div class="picked">${q.phrases.map(p => `<span class="wchip">${esc(p)}</span>${starBtn(p, "من إجابة: " + q.ar, "chunk", q.model)}`).join("")}</div>` : ""}
-        <h4>جاوب انت بصوتك</h4><div class="iv-rec"></div>
+        <h4>جاوب انت بصوتك</h4><div class="iv-rec"></div><div class="iv-hist"></div>
         <button class="btn ${ok ? "" : "red"} iv-done">${ok ? "✓ اتدربت عليه · رجّعه" : "✓ اتدربت على السؤال ده"}</button>
       </div></details>`; }).join("");
   $("iv-list").querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => {
     if (!d.open) { stopAnswer(); return; }
     const q = D.questions.find(x => x.id === d.dataset.id); const box = d.querySelector(".iv-rec");
-    if (!box.dataset.ready) { box.dataset.ready = 1; recorder(box, { q: q.q, words: q.phrases || [], onSave: () => { if (!P.interview[q.id]) { P.interview[q.id] = today(); markDay(); save(); markIv(d, true); } } }); }
+    drawIvHistory(q.q);
+    if (!box.dataset.ready) { box.dataset.ready = 1; recorder(box, { q: q.q, words: q.phrases || [], kind: "interview", v: "", title: "💼 الإنترفيو", onSave: () => { if (!P.interview[q.id]) { P.interview[q.id] = today(); markDay(); save(); markIv(d, true); } } }); }
   }));
   $("iv-list").onclick = e => {
     const b = e.target.closest("button"); if (!b) return;

@@ -130,11 +130,11 @@ header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px
 .l-done{margin-top:12px}
 .l-done .big{width:100%}
 .done-box{background:var(--oksoft);color:var(--ok);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:10px;font-weight:700;animation:fadeUp .4s both}
-.tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px;margin-bottom:12px;direction:ltr;background:var(--panel);padding:5px;border-radius:16px;box-shadow:var(--shadow)}
-.tabs button{flex:1 0 auto;min-height:38px;border:0;background:transparent;color:var(--mute);border-radius:11px;font:600 14px Inter,sans-serif;padding:0 9px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-bottom:12px;direction:ltr;background:var(--panel);padding:5px;border-radius:16px;box-shadow:var(--shadow)}
+.tabs button{min-height:40px;border:0;background:transparent;color:var(--mute);border-radius:11px;font:600 14.5px Inter,sans-serif;padding:0 4px;white-space:nowrap}
 .tabs button:hover{background:var(--soft);color:var(--ink)}
 .tabs button.on{background:var(--grad);color:#fff;box-shadow:0 4px 12px rgba(239,35,60,.3)}
-@media(max-width:600px){.tabs{overflow-x:auto;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}.tabs button{flex:0 0 auto}}
+@media(max-width:600px){.tabs button{font-size:12.5px;min-height:38px}}
 .tab{background:var(--panel);border-radius:22px;padding:16px;box-shadow:var(--shadow);animation:fadeUp .3s ease both}
 .tline{display:block;padding:7px 12px;border-radius:10px;cursor:pointer;direction:ltr;text-align:left;line-height:1.75;font-family:Inter,sans-serif;transition:background .15s}
 .tline:hover{background:var(--soft)}
@@ -318,3 +318,26 @@ mark{background:#ffe066;color:#111827;padding:0 3px;border-radius:4px}
 .iv-done{align-self:flex-start}
 
 .picked .star{margin-inline-start:0;margin-inline-end:8px}
+
+.meter{display:block;width:140px;height:6px;border-radius:9px;background:var(--soft2);overflow:hidden;margin-top:6px}
+.meter i{display:block;height:100%;width:0;background:var(--grad);border-radius:9px;transition:width .08s}
+.mic-help{background:var(--redsoft);color:var(--ink);border-inline-start:4px solid var(--red);border-radius:12px;padding:10px 12px;margin-top:8px;line-height:1.7}
+.myvoice{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--panel);border-radius:14px;padding:8px 12px;margin:8px 0}
+.myvoice audio{height:40px;flex:1 1 240px;max-width:420px}
+
+/* my recordings */
+.vday{margin:22px 0 8px;font-size:18px}
+.vrec{background:var(--panel);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 14px;margin:10px 0;display:flex;flex-direction:column;gap:6px;animation:fadeUp .3s both}
+.card .vrec{box-shadow:none;border:1px solid var(--line)}
+.vtop{display:flex;align-items:center;gap:10px;font-size:13px}
+.kind.k-speak{background:var(--redsoft);color:var(--red)}.kind.k-interview{background:#e7efff;color:#2b5fd9}.kind.k-shadow{background:var(--oksoft);color:var(--ok)}
+.vscore{font:800 14px Inter,sans-serif;color:var(--red)}
+.vdel{margin-inline-start:auto;min-height:32px;padding:0 10px;background:transparent;border-color:transparent;font-size:15px}
+.vdel:hover{background:var(--redsoft)}
+.vdel.sure,#v-clear.sure{background:var(--red);color:#fff;border-color:var(--red);font-size:13px}
+.vtitle a{font-weight:700;text-decoration:none}
+.vq{color:var(--mute);font-size:14px}
+.vtext{font-size:16px}
+.vrec audio{width:100%;max-width:520px;height:40px}
+.recs{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.vdel-all,.vmore{min-height:32px;font-size:13px;padding:0 12px}
