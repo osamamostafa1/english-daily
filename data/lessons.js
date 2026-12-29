@@ -4266,5 +4266,918 @@ window.ED_LESSONS = {
     "text": "Bye-bye."
    }
   ]
+ },
+ "xL3jQzi7q_M": {
+  "v": "xL3jQzi7q_M",
+  "title": "A2 English Listening Practice - Sports",
+  "level": "A2",
+  "words": [
+   {
+    "word": "athletic",
+    "type": "adjective",
+    "phon": "/æθˈlet̬.ɪk/",
+    "ar": "رياضي (جسمه وحركته رياضية)",
+    "explain": "athletic person = شخص رياضي بيحب الحركة والرياضة. athlete = لاعب رياضي.",
+    "t": 14,
+    "quote": "I've always been an athletic person so I like sports",
+    "examples": [
+     {
+      "en": "My brother is very athletic. He plays football every day.",
+      "ar": "أخويا رياضي جدًا. بيلعب كورة كل يوم."
+     },
+     {
+      "en": "I'm not very athletic, but I like walking.",
+      "ar": "أنا مش رياضي أوي، بس بحب المشي."
+     }
+    ],
+    "forms": "athlete (لاعب) · athletic (صفة) · athletics (ألعاب القوى)"
+   },
+   {
+    "word": "advantage",
+    "type": "noun",
+    "phon": "/ədˈvæn.t̬ɪdʒ/",
+    "ar": "ميزة / أفضلية",
+    "explain": "have an advantage = عندك أفضلية على غيرك. العكس: disadvantage.",
+    "t": 72,
+    "quote": "so I had an advantage when I played basketball",
+    "examples": [
+     {
+      "en": "Knowing English is a big advantage in tech jobs.",
+      "ar": "إنك تعرف إنجليزي ميزة كبيرة في شغل التك."
+     },
+     {
+      "en": "Being tall was an advantage for him.",
+      "ar": "إنه طويل كانت ميزة ليه."
+     }
+    ],
+    "forms": "advantage ↔ disadvantage · take advantage of (تستغل)"
+   },
+   {
+    "word": "quit",
+    "type": "verb",
+    "phon": "/kwɪt/",
+    "ar": "يبطّل / يسيب",
+    "explain": "quit + حاجة أو quit + verb-ing. والماضي زي المضارع: quit.",
+    "t": 94,
+    "quote": "maybe that's why I quit basketball",
+    "examples": [
+     {
+      "en": "I quit my old job last year.",
+      "ar": "سبت شغلي القديم السنة اللي فاتت."
+     },
+     {
+      "en": "He quit smoking.",
+      "ar": "بطّل سجاير."
+     }
+    ],
+    "forms": "quit – quit – quit (مش quitted) · quit + verb-ing"
+   },
+   {
+    "word": "frustrating",
+    "type": "adjective",
+    "phon": "/ˈfrʌs.treɪ.t̬ɪŋ/",
+    "ar": "مُحبِط / يعصّب",
+    "explain": "frustrating = الحاجة اللي بتعصّبك. frustrated = انت اللي متعصّب. زي boring و bored.",
+    "t": 173,
+    "quote": "it's also really frustrating when you mess up",
+    "examples": [
+     {
+      "en": "This bug is so frustrating!",
+      "ar": "الـ bug ده بيعصّب جدًا!"
+     },
+     {
+      "en": "I feel frustrated when I can't find the right word.",
+      "ar": "بتعصّب لما مش بلاقي الكلمة الصح."
+     }
+    ],
+    "forms": "frustrating (الحاجة) · frustrated (الشخص) · frustration (اسم)"
+   },
+   {
+    "word": "motivation",
+    "type": "noun",
+    "phon": "/ˌmoʊ.t̬əˈveɪ.ʃən/",
+    "ar": "الحافز / الدافع",
+    "explain": "motivation = الحاجة اللي بتخليك عايز تعمل حاجة. motivated = عندك حافز.",
+    "t": 190,
+    "quote": "I don't have the same motivation that I had when I was young",
+    "examples": [
+     {
+      "en": "My motivation is to get a better job.",
+      "ar": "الحافز بتاعي إني آخد شغل أحسن."
+     },
+     {
+      "en": "I'm motivated to improve my English.",
+      "ar": "عندي حافز أحسّن الإنجليزي بتاعي."
+     }
+    ],
+    "forms": "motivate (فعل) · motivation (اسم) · motivated (صفة)"
+   }
+  ],
+  "tenses": [
+   {
+    "name": "Past Simple",
+    "ar": "الماضي البسيط",
+    "count": "+40",
+    "when": "معظم الفيديو: بيحكي عن الرياضة اللي لعبها وهو صغير.",
+    "form": "verb-ed (played, started) · فعل شاذ (grew, took, quit, fell) · didn't + verb",
+    "fromVideo": [
+     {
+      "t": 14,
+      "text": "when i was young i played a ton of"
+     },
+     {
+      "t": 40,
+      "text": "after t-ball i started playing soccer"
+     },
+     {
+      "t": 87,
+      "text": "the other kids grew"
+     },
+     {
+      "t": 151,
+      "text": "so in the end i didn't play"
+     }
+    ],
+    "more": [
+     {
+      "en": "When I was a kid, I played football in the street.",
+      "ar": "وأنا صغير، كنت بلعب كورة في الشارع."
+     },
+     {
+      "en": "I didn't like tennis at first.",
+      "ar": "مكنتش بحب التنس في الأول."
+     }
+    ],
+    "tip": "grow → grew · take → took · fall → fell · quit → quit"
+   },
+   {
+    "name": "used to",
+    "ar": "used to (كان بيعمل زمان)",
+    "count": "3",
+    "when": "لعادة كانت في الماضي وخلاص بطّلها. ده الفرق بينها وبين الماضي البسيط.",
+    "form": "used to + verb · didn't use to + verb",
+    "fromVideo": [
+     {
+      "t": 212,
+      "text": "i used to love watching sports"
+     },
+     {
+      "t": 282,
+      "text": "i used to skateboard a lot"
+     },
+     {
+      "t": 256,
+      "text": "i used to dream of playing"
+     }
+    ],
+    "more": [
+     {
+      "en": "I used to play football every day.",
+      "ar": "كنت بلعب كورة كل يوم (دلوقتي لأ)."
+     },
+     {
+      "en": "I didn't use to like English.",
+      "ar": "مكنتش بحب الإنجليزي زمان."
+     }
+    ],
+    "tip": "used to (مع to) ≠ would (من غير to). الاتنين للعادة في الماضي."
+   },
+   {
+    "name": "would (عادة في الماضي)",
+    "ar": "would زي used to",
+    "count": "2",
+    "when": "would بتيجي كمان لعادة متكررة في الماضي، مش بس للمستقبل في الماضي. دي من نقط ضعفك!",
+    "form": "would + verb (من غير to)",
+    "fromVideo": [
+     {
+      "t": 228,
+      "text": "i would get really excited"
+     }
+    ],
+    "more": [
+     {
+      "en": "Every summer, we would go to the beach.",
+      "ar": "كل صيف كنا بنروح البحر."
+     },
+     {
+      "en": "My dad would watch every match.",
+      "ar": "أبويا كان بيتفرج على كل ماتش."
+     }
+    ],
+    "tip": "I would get، مش I would to get. ومش بتنفع مع حالة زي like: قول I used to like."
+   },
+   {
+    "name": "Present Perfect",
+    "ar": "المضارع التام",
+    "count": "4",
+    "when": "تجربة من غير وقت محدد، أو حاجة من زمان لحد دلوقتي.",
+    "form": "have / has + V3",
+    "fromVideo": [
+     {
+      "t": 14,
+      "text": "i've always been an athletic person"
+     },
+     {
+      "t": 274,
+      "text": "i've also done some extreme"
+     },
+     {
+      "t": 304,
+      "text": "i've only gone three times"
+     }
+    ],
+    "more": [
+     {
+      "en": "I've always liked football.",
+      "ar": "طول عمري بحب الكورة."
+     },
+     {
+      "en": "I've only been to Alex twice.",
+      "ar": "رحت إسكندرية مرتين بس."
+     }
+    ],
+    "tip": "I've always + V3 = طول عمري. I've only + V3 = بس (عدد مرات)."
+   },
+   {
+    "name": "Comparatives & Superlatives",
+    "ar": "المقارنة والتفضيل",
+    "count": "6",
+    "when": "عشان تقارن: أطول، أصعب، أطول واحد، مش زي.",
+    "form": "-er than · the -est · more / most · not as ... as",
+    "fromVideo": [
+     {
+      "t": 72,
+      "text": "the other kids were shorter"
+     },
+     {
+      "t": 81,
+      "text": "i was the tallest person"
+     },
+     {
+      "t": 165,
+      "text": "maybe the hardest sport of all"
+     },
+     {
+      "t": 47,
+      "text": "soccer isn't as popular in the us as it is in other countries"
+     }
+    ],
+    "more": [
+     {
+      "en": "Golf is harder than football.",
+      "ar": "الجولف أصعب من الكورة."
+     },
+     {
+      "en": "Football isn't as popular in the US as in Egypt.",
+      "ar": "الكورة مش مشهورة في أمريكا زي مصر."
+     }
+    ],
+    "tip": "funnest مش صح في الإنجليزي الرسمي: قول the most fun."
+   },
+   {
+    "name": "could / couldn't",
+    "ar": "كان يقدر / مكانش يقدر",
+    "count": "3",
+    "when": "القدرة في الماضي.",
+    "form": "could / couldn't + verb (من غير to)",
+    "fromVideo": [
+     {
+      "t": 81,
+      "text": "this means that i could score"
+     },
+     {
+      "t": 94,
+      "text": "so i couldn't score easily anymore"
+     },
+     {
+      "t": 151,
+      "text": "i couldn't do that"
+     }
+    ],
+    "more": [
+     {
+      "en": "I could run fast when I was young.",
+      "ar": "كنت أقدر أجري بسرعة وأنا صغير."
+     },
+     {
+      "en": "I couldn't understand movies before.",
+      "ar": "مكنتش أقدر أفهم الأفلام قبل كده."
+     }
+    ],
+    "tip": "not ... anymore = خلاص مش ... تاني."
+   },
+   {
+    "name": "make someone do",
+    "ar": "make + شخص + فعل",
+    "count": "1",
+    "when": "make me play = خلّوني ألعب (غصب عني). الفعل بعدها من غير to.",
+    "form": "make + object + verb",
+    "fromVideo": [
+     {
+      "t": 100,
+      "text": "my parents made me play"
+     }
+    ],
+    "more": [
+     {
+      "en": "My manager made me rewrite the code.",
+      "ar": "المدير خلاني أكتب الكود تاني."
+     },
+     {
+      "en": "Don't make me wait.",
+      "ar": "متخلنيش أستنى."
+     }
+    ],
+    "tip": "made me play، مش made me to play."
+   }
+  ],
+  "chunks": [
+   {
+    "en": "a ton of",
+    "ar": "كتير جدًا",
+    "t": 14,
+    "use": "I have a ton of work today.",
+    "useAr": "عندي شغل كتير جدًا النهارده.",
+    "hit": "a ton of"
+   },
+   {
+    "en": "not as popular as",
+    "ar": "مش مشهور زي",
+    "t": 47,
+    "use": "Golf isn't as popular as football in Egypt.",
+    "useAr": "الجولف مش مشهور زي الكورة في مصر.",
+    "hit": "isn't as popular in the us as"
+   },
+   {
+    "en": "out of all these ...",
+    "ar": "من بين كل دول",
+    "t": 57,
+    "use": "Out of all these apps, I like this one the most.",
+    "useAr": "من بين كل الأبلكيشنز دي، ده أكتر واحد بحبه.",
+    "hit": "out of all these sports"
+   },
+   {
+    "en": "I had an advantage",
+    "ar": "كان عندي أفضلية",
+    "t": 72,
+    "use": "I had an advantage because I knew React.",
+    "useAr": "كان عندي أفضلية لأني كنت عارف React.",
+    "hit": "i had an advantage"
+   },
+   {
+    "en": "made me play",
+    "ar": "خلّوني ألعب (غصب عني)",
+    "t": 100,
+    "use": "My parents made me study every day.",
+    "useAr": "أهلي كانوا بيخلوني أذاكر كل يوم.",
+    "hit": "made me play"
+   },
+   {
+    "en": "I was more focused on",
+    "ar": "كنت مركّز أكتر على",
+    "t": 119,
+    "use": "Now I'm more focused on my English.",
+    "useAr": "دلوقتي أنا مركّز أكتر على الإنجليزي.",
+    "hit": "i was more focused on"
+   },
+   {
+    "en": "in the end",
+    "ar": "في الآخر",
+    "t": 151,
+    "use": "In the end, we fixed the bug.",
+    "useAr": "في الآخر، صلّحنا الـ bug.",
+    "hit": "in the end"
+   },
+   {
+    "en": "in my opinion",
+    "ar": "في رأيي",
+    "t": 158,
+    "use": "In my opinion, React is easier.",
+    "useAr": "في رأيي، React أسهل.",
+    "hit": "in my opinion"
+   },
+   {
+    "en": "mess up",
+    "ar": "يبوّظ / يغلط",
+    "t": 179,
+    "use": "Don't worry if you mess up. Try again.",
+    "useAr": "متقلقش لو غلطت. جرّب تاني.",
+    "hit": "you mess up"
+   },
+   {
+    "en": "there's nothing like it",
+    "ar": "مفيش حاجة زيها",
+    "t": 184,
+    "use": "Morning coffee? There's nothing like it.",
+    "useAr": "قهوة الصبح؟ مفيش حاجة زيها.",
+    "hit": "there's nothing like it"
+   },
+   {
+    "en": "from time to time",
+    "ar": "من وقت للتاني",
+    "t": 205,
+    "use": "I still play football from time to time.",
+    "useAr": "لسه بلعب كورة من وقت للتاني.",
+    "hit": "from time to time"
+   },
+   {
+    "en": "prefer ... rather than ...",
+    "ar": "يفضّل ... بدل ...",
+    "t": 205,
+    "use": "I prefer working from home rather than the office.",
+    "useAr": "بفضّل أشتغل من البيت بدل المكتب.",
+    "hit": "prefer watching sports rather than"
+   },
+   {
+    "en": "a big fan of",
+    "ar": "بيحب ... جدًا / مشجّع",
+    "t": 241,
+    "use": "I'm a big fan of Al Ahly.",
+    "useAr": "أنا مشجّع كبير للأهلي.",
+    "hit": "a big la lakers fan"
+   },
+   {
+    "en": "get into",
+    "ar": "يبدأ يحب / يندمج في",
+    "t": 262,
+    "use": "I got into programming at university.",
+    "useAr": "بدأت أحب البرمجة في الجامعة.",
+    "hit": "getting into soccer"
+   },
+   {
+    "en": "fell down dozens of times",
+    "ar": "وقعت عشرات المرات",
+    "t": 313,
+    "use": "I fell down many times, but I didn't give up.",
+    "useAr": "وقعت كتير، بس مستسلمتش.",
+    "hit": "fell down dozens of times"
+   },
+   {
+    "en": "I can't wait to ...",
+    "ar": "مش قادر أستنى ... / متحمس جدًا",
+    "t": 320,
+    "use": "I can't wait to start the new project.",
+    "useAr": "متحمس جدًا أبدأ المشروع الجديد.",
+    "hit": "i can't wait to go"
+   }
+  ],
+  "pronunciation": [
+   {
+    "word": "athletic",
+    "type": "TH /θ/ + stress",
+    "ipa": "/æθˈlet̬.ɪk/",
+    "say": "آث-لِ-دِك: لسانك بين سنانك، والضغط على LE",
+    "tip": "مش at-letic.",
+    "t": 14
+   },
+   {
+    "word": "advantage",
+    "type": "Word stress",
+    "ipa": "/ədˈvæn.t̬ɪdʒ/",
+    "say": "أد-ڤان-تِدج: الضغط على VAN",
+    "tip": "الـ v شفتك على سنانك، مش f.",
+    "t": 72
+   },
+   {
+    "word": "tournaments",
+    "type": "Word stress",
+    "ipa": "/ˈtɝː.nə.mənts/",
+    "say": "تير-نَ-منتس: الضغط على TOUR",
+    "tip": "",
+    "t": 119
+   },
+   {
+    "word": "frustrating",
+    "type": "Word stress",
+    "ipa": "/ˈfrʌs.treɪ.t̬ɪŋ/",
+    "say": "فرَس-ترَي-دِنج: الضغط على FRUS",
+    "tip": "",
+    "t": 173
+   },
+   {
+    "word": "motivation",
+    "type": "Word stress",
+    "ipa": "/ˌmoʊ.t̬əˈveɪ.ʃən/",
+    "say": "مو-دَ-ڤي-شن: الضغط على VA",
+    "tip": "كل كلمة آخرها tion الضغط قبلها على طول.",
+    "t": 190
+   },
+   {
+    "word": "championship",
+    "type": "CH /tʃ/ + stress",
+    "ipa": "/ˈtʃæm.pi.ən.ʃɪp/",
+    "say": "تشام-بي-ِن-شِب: الضغط على CHAM",
+    "tip": "",
+    "t": 248
+   },
+   {
+    "word": "obsessed",
+    "type": "-ed /t/",
+    "ipa": "/əbˈsest/",
+    "say": "أب-سِست",
+    "tip": "الـ ed = «ت».",
+    "t": 212
+   },
+   {
+    "word": "practiced",
+    "type": "-ed /t/",
+    "ipa": "/ˈpræk.tɪst/",
+    "say": "پراك-تِست",
+    "tip": "الـ ed = «ت»، مقطعين بس.",
+    "t": 145
+   },
+   {
+    "word": "celebrated",
+    "type": "-ed /ɪd/",
+    "ipa": "/ˈsel.ə.breɪ.t̬ɪd/",
+    "say": "سِ-لِ-بري-دِد",
+    "tip": "بعد t الـ ed مقطع زيادة.",
+    "t": 228
+   },
+   {
+    "word": "filmed",
+    "type": "-ed /d/ + L",
+    "ipa": "/fɪlmd/",
+    "say": "فِلمد: مقطع واحد",
+    "tip": "مش fil-med.",
+    "t": 290
+   },
+   {
+    "word": "honestly",
+    "type": "Silent H",
+    "ipa": "/ˈɑː.nɪst.li/",
+    "say": "أَ-نِست-لي: الـ h ساكتة",
+    "tip": "",
+    "t": 184
+   },
+   {
+    "word": "probably",
+    "type": "Reduction",
+    "ipa": "/ˈprɑːb.li/",
+    "say": "پراب-لي (في الكلام السريع)",
+    "tip": "الشكل الكامل: پرا-بَ-بلي.",
+    "t": 134
+   },
+   {
+    "word": "tallest",
+    "type": "L + -est",
+    "ipa": "/ˈtɑː.lɪst/",
+    "say": "تا-لِست",
+    "tip": "",
+    "t": 81
+   },
+   {
+    "word": "addicting",
+    "type": "Word stress",
+    "ipa": "/əˈdɪk.tɪŋ/",
+    "say": "أ-دِك-تِنج: الضغط على DIC",
+    "tip": "",
+    "t": 165
+   }
+  ],
+  "connected": [
+   {
+    "text": "I played a ton of sports",
+    "sounds": "ai play-də tə-nəv sports",
+    "rule": "Linking",
+    "ar": "played + a = «پليدَ»، و ton of = «تَنَڤ».",
+    "t": 14,
+    "hit": "a ton of"
+   },
+   {
+    "text": "out of all these sports",
+    "sounds": "ow-də-vall these sports",
+    "rule": "Flap T + Linking",
+    "ar": "الـ t بين حرفين متحركين = d خفيفة: «اوديڤول».",
+    "t": 57,
+    "hit": "out of all these sports"
+   },
+   {
+    "text": "my parents made me play",
+    "sounds": "my parents may-me play",
+    "rule": "Elision",
+    "ar": "الـ d في made بتختفي قبل m.",
+    "t": 100,
+    "hit": "made me play"
+   },
+   {
+    "text": "I wanted to play football",
+    "sounds": "ai wanna play football",
+    "rule": "Reduction",
+    "ar": "wanted to في الكلام السريع ممكن تبقى «وانَّ».",
+    "t": 126,
+    "hit": "i wanted to play football"
+   },
+   {
+    "text": "I don't think I liked it",
+    "sounds": "ai dən' think ai lai-kdit",
+    "rule": "Elision + Linking",
+    "ar": "الـ t في don't بتختفي، و liked it = «لايكتِت».",
+    "t": 108,
+    "hit": "i don't think i liked it"
+   },
+   {
+    "text": "I used to love watching sports",
+    "sounds": "ai yoos-tə love",
+    "rule": "Reduction",
+    "ar": "used to = «يوستَ»، كلمة واحدة.",
+    "t": 212,
+    "hit": "i used to love watching sports"
+   },
+   {
+    "text": "I got to see them",
+    "sounds": "ai ga-də see-əm",
+    "rule": "Flap T + Weak form",
+    "ar": "got to = «جادَ»، و them = «ـم» ضعيفة.",
+    "t": 248,
+    "hit": "i got to see them"
+   },
+   {
+    "text": "I found it really fun",
+    "sounds": "ai foun-dit really fun",
+    "rule": "Linking",
+    "ar": "found + it = «فاوندِت».",
+    "t": 304,
+    "hit": "found it really fun"
+   },
+   {
+    "text": "leave a comment",
+    "sounds": "lee-və comment",
+    "rule": "Linking",
+    "ar": "leave + a = «ليڤَ».",
+    "t": 327,
+    "hit": "leave a comment"
+   }
+  ],
+  "writing": [
+   {
+    "q": "Write about a sport you played when you were young, or your favorite sport now. Use: When I was young, I used to ..., In my opinion, ..., I prefer ... rather than ...",
+    "ar": "اكتب عن رياضة لعبتها وانت صغير، أو رياضتك المفضلة دلوقتي."
+   }
+  ],
+  "speaking": [
+   {
+    "q": "What sports did you play when you were young?",
+    "ar": "لعبت رياضات إيه وانت صغير؟ (بالماضي و used to)",
+    "model": "When I was young, I used to play football with my friends in the street. We played almost every day after school. I also tried swimming, but I quit after one summer."
+   },
+   {
+    "q": "What's your favorite sport to watch? Why?",
+    "ar": "إيه أكتر رياضة بتحب تتفرج عليها؟ وليه؟",
+    "model": "My favorite sport to watch is football. I'm a big fan of [your team]. In my opinion, there's nothing like watching a big match with friends."
+   },
+   {
+    "q": "Do you prefer playing sports or watching them? Why?",
+    "ar": "بتفضّل تلعب رياضة ولا تتفرج عليها؟ وليه؟",
+    "model": "I prefer playing sports rather than watching them, because it's good for my health. But honestly, I don't have a lot of time these days, so I only play from time to time."
+   }
+  ],
+  "transcript": [
+   {
+    "s": 0,
+    "e": 7,
+    "text": "hey everybody welcome to this a2 English listening practice video you can use this video to train your"
+   },
+   {
+    "s": 7,
+    "e": 14,
+    "text": "listening and comprehension as I speak so today I'm going to talk about sports this is a topic"
+   },
+   {
+    "s": 14,
+    "e": 20,
+    "text": "that some of you might really like and some of you might not like it at all I've"
+   },
+   {
+    "s": 20,
+    "e": 26,
+    "text": "always been an athletic person so I like sports when I was young I played a ton of"
+   },
+   {
+    "s": 26,
+    "e": 33,
+    "text": "sports I tried playing almost all of the major sports during my childhood one of the first sports"
+   },
+   {
+    "s": 33,
+    "e": 40,
+    "text": "I played was t-ball you might not have heard of this sport before because it's only for small"
+   },
+   {
+    "s": 40,
+    "e": 47,
+    "text": "children I played t-ball when I was like four or five years old it's like baseball but easier"
+   },
+   {
+    "s": 47,
+    "e": 57,
+    "text": "and simpler after t-ball I started playing soccer in the US many children play soccer but not many"
+   },
+   {
+    "s": 57,
+    "e": 64,
+    "text": "adults play soccer soccer isn't as popular in the US as it is in other countries I also"
+   },
+   {
+    "s": 64,
+    "e": 72,
+    "text": "played baseball tennis and basketball when I was young out of all these sports my favorite sport was"
+   },
+   {
+    "s": 72,
+    "e": 81,
+    "text": "definitely basketball I continued playing basketball until I was 17 and then I stopped I was pretty tall"
+   },
+   {
+    "s": 81,
+    "e": 87,
+    "text": "when I was young so I had an advantage when I played basketball the other kids were shorter"
+   },
+   {
+    "s": 87,
+    "e": 94,
+    "text": "than me I was the tallest person on my middle-school team this means that I could score pretty"
+   },
+   {
+    "s": 94,
+    "e": 100,
+    "text": "easily but when I was in high school the other kids grew and then I wasn't much taller"
+   },
+   {
+    "s": 100,
+    "e": 108,
+    "text": "than them so I couldn't score easily anymore maybe that's why I quit basketball I played tennis a"
+   },
+   {
+    "s": 108,
+    "e": 114,
+    "text": "lot when I was young too my whole family really likes tennis so my parents made me play"
+   },
+   {
+    "s": 114,
+    "e": 119,
+    "text": "when I was young I don't think I liked it that much when I started but later I"
+   },
+   {
+    "s": 119,
+    "e": 126,
+    "text": "began to like it more I was actually pretty good I took many lessons in played in some"
+   },
+   {
+    "s": 126,
+    "e": 134,
+    "text": "different tennis tournaments but I quit tennis because I was more focused on basket also when I was"
+   },
+   {
+    "s": 134,
+    "e": 141,
+    "text": "16 I wanted to play football American football you might not know much about American football but it's"
+   },
+   {
+    "s": 141,
+    "e": 145,
+    "text": "probably the most popular sport for men in the u.s."
+   },
+   {
+    "s": 145,
+    "e": 151,
+    "text": "well I also really liked football and I wanted to play on my high school team I trained"
+   },
+   {
+    "s": 151,
+    "e": 158,
+    "text": "with them for some months but I wasn't that serious about it the team practiced a lot like"
+   },
+   {
+    "s": 158,
+    "e": 165,
+    "text": "every day and I couldn't do that so in the end I didn't play after high school I"
+   },
+   {
+    "s": 165,
+    "e": 173,
+    "text": "started playing golf golf is one of the funnest sports in my opinion it's super hard maybe the"
+   },
+   {
+    "s": 173,
+    "e": 179,
+    "text": "hardest sport of all but that's what makes it so addicting you feel really proud when you hit"
+   },
+   {
+    "s": 179,
+    "e": 184,
+    "text": "a good shot because you know how difficult it is to do that it's also really frustrating when"
+   },
+   {
+    "s": 184,
+    "e": 190,
+    "text": "you mess up so sometimes golf is not fun but when you have a good day on the"
+   },
+   {
+    "s": 190,
+    "e": 200,
+    "text": "course there's nothing like it it's so addicting nowadays I don't really play any sports anymore I honestly"
+   },
+   {
+    "s": 200,
+    "e": 205,
+    "text": "don't have a lot of time to play sports and I don't have the same motivation that I"
+   },
+   {
+    "s": 205,
+    "e": 212,
+    "text": "had when I was young now I'm more motivated to do other things but I still enjoy playing"
+   },
+   {
+    "s": 212,
+    "e": 220,
+    "text": "sports from time to time now let's talk about watching sports some people prefer watching sports rather than"
+   },
+   {
+    "s": 220,
+    "e": 228,
+    "text": "playing them I used to love watching sports I was probably a little too obsessed my favorite football"
+   },
+   {
+    "s": 228,
+    "e": 235,
+    "text": "team when I was younger was the Seattle Seahawks and I watched every one of their games I"
+   },
+   {
+    "s": 235,
+    "e": 241,
+    "text": "would get really excited when they made it to the playoffs and I celebrated like crazy when they"
+   },
+   {
+    "s": 241,
+    "e": 248,
+    "text": "won the Super Bowl but I think I spent too much time and energy being a football fan"
+   },
+   {
+    "s": 248,
+    "e": 256,
+    "text": "nowadays I don't really watch football anymore I was also a big LA Lakers fan when I was"
+   },
+   {
+    "s": 256,
+    "e": 262,
+    "text": "younger I was lucky because I got to see them win the championship five times when I was"
+   },
+   {
+    "s": 262,
+    "e": 268,
+    "text": "a kid I used to dream of playing for the lake when I got older these days the"
+   },
+   {
+    "s": 268,
+    "e": 274,
+    "text": "only sport I watch is soccer I think I started getting into soccer when I was an adult"
+   },
+   {
+    "s": 274,
+    "e": 282,
+    "text": "like I said before I played when I was a kid but I always preferred other sports but"
+   },
+   {
+    "s": 282,
+    "e": 290,
+    "text": "as an adult soccer is definitely my favorite sport besides the normal sports I've also done some extreme"
+   },
+   {
+    "s": 290,
+    "e": 298,
+    "text": "sports like skateboarding and snowboarding I used to skateboard a lot when I was in high school and"
+   },
+   {
+    "s": 298,
+    "e": 304,
+    "text": "I also filmed some skate videos with my friends I would say that I was never really good"
+   },
+   {
+    "s": 304,
+    "e": 313,
+    "text": "though I always liked watching other people do tricks that I couldn't do as for snowboarding I've only"
+   },
+   {
+    "s": 313,
+    "e": 320,
+    "text": "gone three times but I found it really fun the first time was not good because I fell"
+   },
+   {
+    "s": 320,
+    "e": 327,
+    "text": "down dozens of times but the second and third time were much better once I started to understand"
+   },
+   {
+    "s": 327,
+    "e": 335,
+    "text": "how to move correctly it became fun I can't wait to go snowboarding again okay that's all for"
+   },
+   {
+    "s": 335,
+    "e": 339,
+    "text": "today leave a comment and tell me what your favorite sport is I'll see you next video"
+   }
+  ]
  }
 };

@@ -1907,5 +1907,252 @@ window.ED_TRANSCRIPTS = {
    "e": 1025,
    "text": "Bye-bye."
   }
+ ],
+ "xL3jQzi7q_M": [
+  {
+   "s": 0,
+   "e": 7.39,
+   "text": "hey everybody welcome to this a2 English listening practice video you can use this video to train your"
+  },
+  {
+   "s": 7.14,
+   "e": 14.5,
+   "text": "listening and comprehension as I speak so today I'm going to talk about sports this is a topic"
+  },
+  {
+   "s": 14.25,
+   "e": 20.63,
+   "text": "that some of you might really like and some of you might not like it at all I've"
+  },
+  {
+   "s": 20.38,
+   "e": 27,
+   "text": "always been an athletic person so I like sports when I was young I played a ton of"
+  },
+  {
+   "s": 26.75,
+   "e": 34.13,
+   "text": "sports I tried playing almost all of the major sports during my childhood one of the first sports"
+  },
+  {
+   "s": 33.88,
+   "e": 40,
+   "text": "I played was t-ball you might not have heard of this sport before because it's only for small"
+  },
+  {
+   "s": 40,
+   "e": 47.92,
+   "text": "children I played t-ball when I was like four or five years old it's like baseball but easier"
+  },
+  {
+   "s": 47.67,
+   "e": 57.68,
+   "text": "and simpler after t-ball I started playing soccer in the US many children play soccer but not many"
+  },
+  {
+   "s": 57.43,
+   "e": 64.85,
+   "text": "adults play soccer soccer isn't as popular in the US as it is in other countries I also"
+  },
+  {
+   "s": 64.6,
+   "e": 72,
+   "text": "played baseball tennis and basketball when I was young out of all these sports my favorite sport was"
+  },
+  {
+   "s": 72,
+   "e": 81.36,
+   "text": "definitely basketball I continued playing basketball until I was 17 and then I stopped I was pretty tall"
+  },
+  {
+   "s": 81.11,
+   "e": 87.63,
+   "text": "when I was young so I had an advantage when I played basketball the other kids were shorter"
+  },
+  {
+   "s": 87.38,
+   "e": 94.75,
+   "text": "than me I was the tallest person on my middle-school team this means that I could score pretty"
+  },
+  {
+   "s": 94.5,
+   "e": 100.5,
+   "text": "easily but when I was in high school the other kids grew and then I wasn't much taller"
+  },
+  {
+   "s": 100.25,
+   "e": 108.92,
+   "text": "than them so I couldn't score easily anymore maybe that's why I quit basketball I played tennis a"
+  },
+  {
+   "s": 108.67,
+   "e": 115.14,
+   "text": "lot when I was young too my whole family really likes tennis so my parents made me play"
+  },
+  {
+   "s": 114.89,
+   "e": 119.75,
+   "text": "when I was young I don't think I liked it that much when I started but later I"
+  },
+  {
+   "s": 119.5,
+   "e": 126.96,
+   "text": "began to like it more I was actually pretty good I took many lessons in played in some"
+  },
+  {
+   "s": 126.71,
+   "e": 134.58,
+   "text": "different tennis tournaments but I quit tennis because I was more focused on basket also when I was"
+  },
+  {
+   "s": 134.33,
+   "e": 141.68,
+   "text": "16 I wanted to play football American football you might not know much about American football but it's"
+  },
+  {
+   "s": 141.43,
+   "e": 145.58,
+   "text": "probably the most popular sport for men in the u.s."
+  },
+  {
+   "s": 145.33,
+   "e": 151.75,
+   "text": "well I also really liked football and I wanted to play on my high school team I trained"
+  },
+  {
+   "s": 151.5,
+   "e": 158.75,
+   "text": "with them for some months but I wasn't that serious about it the team practiced a lot like"
+  },
+  {
+   "s": 158.5,
+   "e": 165,
+   "text": "every day and I couldn't do that so in the end I didn't play after high school I"
+  },
+  {
+   "s": 165,
+   "e": 173.38,
+   "text": "started playing golf golf is one of the funnest sports in my opinion it's super hard maybe the"
+  },
+  {
+   "s": 173.13,
+   "e": 179.75,
+   "text": "hardest sport of all but that's what makes it so addicting you feel really proud when you hit"
+  },
+  {
+   "s": 179.5,
+   "e": 185.05,
+   "text": "a good shot because you know how difficult it is to do that it's also really frustrating when"
+  },
+  {
+   "s": 184.8,
+   "e": 191,
+   "text": "you mess up so sometimes golf is not fun but when you have a good day on the"
+  },
+  {
+   "s": 190.88,
+   "e": 200.39,
+   "text": "course there's nothing like it it's so addicting nowadays I don't really play any sports anymore I honestly"
+  },
+  {
+   "s": 200.14,
+   "e": 205.5,
+   "text": "don't have a lot of time to play sports and I don't have the same motivation that I"
+  },
+  {
+   "s": 205.25,
+   "e": 212,
+   "text": "had when I was young now I'm more motivated to do other things but I still enjoy playing"
+  },
+  {
+   "s": 212,
+   "e": 221,
+   "text": "sports from time to time now let's talk about watching sports some people prefer watching sports rather than"
+  },
+  {
+   "s": 220.75,
+   "e": 228.75,
+   "text": "playing them I used to love watching sports I was probably a little too obsessed my favorite football"
+  },
+  {
+   "s": 228.5,
+   "e": 235.54,
+   "text": "team when I was younger was the Seattle Seahawks and I watched every one of their games I"
+  },
+  {
+   "s": 235.29,
+   "e": 241.68,
+   "text": "would get really excited when they made it to the playoffs and I celebrated like crazy when they"
+  },
+  {
+   "s": 241.43,
+   "e": 248,
+   "text": "won the Super Bowl but I think I spent too much time and energy being a football fan"
+  },
+  {
+   "s": 248,
+   "e": 256.25,
+   "text": "nowadays I don't really watch football anymore I was also a big LA Lakers fan when I was"
+  },
+  {
+   "s": 256,
+   "e": 262.25,
+   "text": "younger I was lucky because I got to see them win the championship five times when I was"
+  },
+  {
+   "s": 262,
+   "e": 268.88,
+   "text": "a kid I used to dream of playing for the lake when I got older these days the"
+  },
+  {
+   "s": 268.63,
+   "e": 275,
+   "text": "only sport I watch is soccer I think I started getting into soccer when I was an adult"
+  },
+  {
+   "s": 274.75,
+   "e": 282.75,
+   "text": "like I said before I played when I was a kid but I always preferred other sports but"
+  },
+  {
+   "s": 282.5,
+   "e": 290.85,
+   "text": "as an adult soccer is definitely my favorite sport besides the normal sports I've also done some extreme"
+  },
+  {
+   "s": 290.6,
+   "e": 298.81,
+   "text": "sports like skateboarding and snowboarding I used to skateboard a lot when I was in high school and"
+  },
+  {
+   "s": 298.56,
+   "e": 304,
+   "text": "I also filmed some skate videos with my friends I would say that I was never really good"
+  },
+  {
+   "s": 304,
+   "e": 313.25,
+   "text": "though I always liked watching other people do tricks that I couldn't do as for snowboarding I've only"
+  },
+  {
+   "s": 313,
+   "e": 320,
+   "text": "gone three times but I found it really fun the first time was not good because I fell"
+  },
+  {
+   "s": 320,
+   "e": 327.75,
+   "text": "down dozens of times but the second and third time were much better once I started to understand"
+  },
+  {
+   "s": 327.5,
+   "e": 335.63,
+   "text": "how to move correctly it became fun I can't wait to go snowboarding again okay that's all for"
+  },
+  {
+   "s": 335.38,
+   "e": 342,
+   "text": "today leave a comment and tell me what your favorite sport is I'll see you next video"
+  }
  ]
 };
