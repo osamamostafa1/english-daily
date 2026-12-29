@@ -1,5 +1,1338 @@
 // Lessons prepared by Claude. Copied here automatically from ../../lessons by the local app.
 window.ED_LESSONS = {
+ "6vhh_XjU-7A": {
+  "v": "6vhh_XjU-7A",
+  "title": "Slow English Listening: Introducing Yourself | Ep. 1",
+  "level": "A2",
+  "words": [
+   {
+    "word": "introduce",
+    "type": "verb",
+    "phon": "/ˌɪn.trəˈduːs/",
+    "ar": "يعرّف (حد بحد، أو نفسه)",
+    "explain": "introduce yourself = عرّف بنفسك. introduce A to B = عرّف A على B.",
+    "t": 429,
+    "quote": "Let me introduce you to your colleagues",
+    "examples": [
+     {
+      "en": "Let me introduce myself. I'm the new frontend engineer.",
+      "ar": "خليني أعرّف بنفسي. أنا الفرونت إند إنجنير الجديد."
+     },
+     {
+      "en": "Can you introduce me to the backend team?",
+      "ar": "ممكن تعرّفني على تيم الباك إند؟"
+     }
+    ],
+    "forms": "introduce – introduced · introduction (اسم: تعارف / مقدمة)"
+   },
+   {
+    "word": "colleague",
+    "type": "noun",
+    "phon": "/ˈkɑː.liːɡ/",
+    "ar": "زميل في الشغل",
+    "explain": "زميلك في الشغل. أرسمي من coworker شوية، والاتنين صح.",
+    "t": 598,
+    "quote": "Emma had exchanged phone numbers with three new colleagues",
+    "examples": [
+     {
+      "en": "My colleagues helped me on my first day.",
+      "ar": "زمايلي ساعدوني في أول يوم."
+     },
+     {
+      "en": "I'm meeting a colleague from the design team.",
+      "ar": "هقابل زميل من تيم الديزاين."
+     }
+    ],
+    "forms": "colleague = coworker = teammate (في نفس التيم)"
+   },
+   {
+    "word": "confident",
+    "type": "adjective",
+    "phon": "/ˈkɑːn.fɪ.dənt/",
+    "ar": "واثق من نفسه",
+    "explain": "confident = واثق. confidence = الثقة (اسم). I'm confident about = واثق من.",
+    "t": 285,
+    "quote": "Emma said, trying to sound confident",
+    "examples": [
+     {
+      "en": "I want to speak English with confidence.",
+      "ar": "عايز أتكلم إنجليزي بثقة."
+     },
+     {
+      "en": "I'm confident about this solution.",
+      "ar": "أنا واثق من الحل ده."
+     }
+    ],
+    "forms": "confident (صفة) · confidence (اسم) · confidently (ظرف)"
+   },
+   {
+    "word": "handle",
+    "type": "verb",
+    "phon": "/ˈhæn.dəl/",
+    "ar": "يمسك / يتولّى / يتعامل مع",
+    "explain": "في الشغل: I handle X = أنا المسؤول عن X. ومعناها كمان يتعامل مع مشكلة: I can handle it.",
+    "t": 493,
+    "quote": "I'm Tom. I handle email marketing.",
+    "examples": [
+     {
+      "en": "I handle the payment pages in our app.",
+      "ar": "أنا المسؤول عن صفحات الدفع في الأبلكيشن."
+     },
+     {
+      "en": "Don't worry, I can handle it.",
+      "ar": "متقلقش، أقدر أتعامل معاها."
+     }
+    ],
+    "forms": "handle – handled · handle a problem / a client / a project"
+   },
+   {
+    "word": "challenging",
+    "type": "adjective",
+    "phon": "/ˈtʃæl.ɪn.dʒɪŋ/",
+    "ar": "صعب بس ممتع / فيه تحدي",
+    "explain": "أحسن من difficult في الشغل والإنترفيو، لأنها إيجابية: صعب بس بيعلّمك.",
+    "t": 615,
+    "quote": "Moving to a new city was challenging, but connecting with other people made everything easier.",
+    "examples": [
+     {
+      "en": "My first project was challenging, but I learned a lot.",
+      "ar": "أول مشروع كان صعب، بس اتعلمت كتير."
+     },
+     {
+      "en": "This bug is challenging.",
+      "ar": "الـ bug ده صعب."
+     }
+    ],
+    "forms": "challenge (اسم/فعل) · challenging (الحاجة) · challenged (الشخص)"
+   }
+  ],
+  "tenses": [
+   {
+    "name": "Past Simple",
+    "ar": "الماضي البسيط",
+    "count": "+30",
+    "when": "القصة كلها في الماضي: اللي حصل لإيما في أول يوم.",
+    "form": "verb-ed (walked, stopped) · فعل شاذ (came, took, sat, felt) · didn't + verb",
+    "fromVideo": [
+     {
+      "t": 176,
+      "text": "Emma walked slowly down the busy street."
+     },
+     {
+      "t": 208,
+      "text": "She came from a small town in the countryside."
+     },
+     {
+      "t": 250,
+      "text": "Emma took a deep breath and walked inside."
+     },
+     {
+      "t": 497,
+      "text": "Emma laughed."
+     }
+    ],
+    "more": [
+     {
+      "en": "On my first day, I met my manager.",
+      "ar": "في أول يوم، قابلت المدير بتاعي."
+     },
+     {
+      "en": "I didn't know anyone.",
+      "ar": "مكنتش أعرف حد."
+     }
+    ],
+    "tip": "بعد didn't الفعل يرجع عادي: I didn't know، مش I didn't knew."
+   },
+   {
+    "name": "Present Simple",
+    "ar": "المضارع البسيط",
+    "count": "+12",
+    "when": "في الكلام بين الشخصيات: بيعرّفوا نفسهم وبيقولوا بيشتغلوا إيه.",
+    "form": "I work · I handle · He lives · Where are you from?",
+    "fromVideo": [
+     {
+      "t": 469,
+      "text": "I work in social media marketing."
+     },
+     {
+      "t": 493,
+      "text": "I'm Tom. I handle email marketing."
+     },
+     {
+      "t": 502,
+      "text": "My grandma lives there."
+     },
+     {
+      "t": 473,
+      "text": "Where are you from?"
+     }
+    ],
+    "more": [
+     {
+      "en": "I work on frontend.",
+      "ar": "بشتغل فرونت إند."
+     },
+     {
+      "en": "She handles the clients.",
+      "ar": "هي اللي بتتعامل مع العملاء."
+     }
+    ],
+    "tip": "مع he / she لازم s: My grandma lives، مش My grandma live."
+   },
+   {
+    "name": "Past Continuous",
+    "ar": "الماضي المستمر",
+    "count": "3",
+    "when": "لحاجة كانت مستمرة في وقت معيّن في الماضي.",
+    "form": "was / were + verb-ing",
+    "fromVideo": [
+     {
+      "t": 214,
+      "text": "Now she was starting a new job at a marketing company"
+     },
+     {
+      "t": 437,
+      "text": "They stopped at a group of desks where three people were working."
+     }
+    ],
+    "more": [
+     {
+      "en": "I was working when you called.",
+      "ar": "كنت بشتغل لما اتصلت."
+     },
+     {
+      "en": "They were talking about the project.",
+      "ar": "كانوا بيتكلموا عن المشروع."
+     }
+    ],
+    "tip": "I / he / she → was · you / we / they → were"
+   },
+   {
+    "name": "would = will في الماضي",
+    "ar": "would (المستقبل وانت بتحكي عن الماضي)",
+    "count": "1",
+    "when": "لما تحكي في الماضي عن حاجة كانت لسه هتحصل: will بتبقى would. دي من نقط ضعفك!",
+    "form": "would + verb (من غير to)",
+    "fromVideo": [
+     {
+      "t": 320,
+      "text": "She hoped she would make friends here."
+     }
+    ],
+    "more": [
+     {
+      "en": "I thought it would be easy.",
+      "ar": "كنت فاكر إنه هيبقى سهل."
+     },
+     {
+      "en": "He said he would send the report.",
+      "ar": "قال إنه هيبعت التقرير."
+     }
+    ],
+    "tip": "would زي will: من غير to. she would make، مش she would to make."
+   },
+   {
+    "name": "Past Perfect",
+    "ar": "الماضي التام",
+    "count": "1",
+    "when": "لحاجة خلصت قبل وقت معيّن في الماضي.",
+    "form": "had + V3",
+    "fromVideo": [
+     {
+      "t": 598,
+      "text": "By the end of her first day, Emma had exchanged phone numbers with three new colleagues."
+     }
+    ],
+    "more": [
+     {
+      "en": "By Friday, I had finished the task.",
+      "ar": "قبل الجمعة، كنت خلّصت المهمة."
+     },
+     {
+      "en": "When I arrived, the meeting had started.",
+      "ar": "لما وصلت، الميتينج كان بدأ."
+     }
+    ],
+    "tip": "by + وقت في الماضي بييجي كتير مع الزمن ده."
+   },
+   {
+    "name": "Present Perfect",
+    "ar": "المضارع التام",
+    "count": "2",
+    "when": "تجربة من غير وقت محدد: «عمرك...؟»، أو حاجة لسه خلصت.",
+    "form": "have / has + V3",
+    "fromVideo": [
+     {
+      "t": 26,
+      "text": "Have you ever felt nervous about meeting new people?"
+     },
+     {
+      "t": 693,
+      "text": "You've successfully completed this listening exercise."
+     }
+    ],
+    "more": [
+     {
+      "en": "Have you ever worked with a client?",
+      "ar": "عمرك اشتغلت مع عميل؟"
+     },
+     {
+      "en": "I've finished the first part.",
+      "ar": "خلّصت الجزء الأول."
+     }
+    ],
+    "tip": "Have you ever + V3? = عمرك ...؟"
+   },
+   {
+    "name": "Modals: can / must / let me",
+    "ar": "أفعال مساعدة",
+    "count": "4",
+    "when": "can = ممكن / أقدر · must be = أكيد (استنتاج) · let me = خليني.",
+    "form": "modal + verb (من غير to)",
+    "fromVideo": [
+     {
+      "t": 267,
+      "text": "Good morning. Can I help you?"
+     },
+     {
+      "t": 301,
+      "text": "Let me call your manager."
+     },
+     {
+      "t": 344,
+      "text": "You must be Emma."
+     }
+    ],
+    "more": [
+     {
+      "en": "You must be the new engineer!",
+      "ar": "أكيد انت الإنجنير الجديد!"
+     },
+     {
+      "en": "Let me check and get back to you.",
+      "ar": "خليني أشوف وأرجعلك."
+     }
+    ],
+    "tip": "You must be ... = أكيد انت ... (مش «لازم»). جملة لطيفة لما تقابل حد جديد."
+   }
+  ],
+  "chunks": [
+   {
+    "en": "Can I help you?",
+    "ar": "أقدر أساعدك؟",
+    "t": 267,
+    "use": "Hi, can I help you with the setup?",
+    "useAr": "أهلًا، أقدر أساعدك في الـ setup؟"
+   },
+   {
+    "en": "I'm starting work in ...",
+    "ar": "أنا هبدأ شغل في ...",
+    "t": 282,
+    "use": "I'm starting work in the payments team on Monday.",
+    "useAr": "هبدأ شغل في تيم الـ payments يوم الاتنين.",
+    "hit": "I'm starting work in the marketing department"
+   },
+   {
+    "en": "Let me call ...",
+    "ar": "خليني أكلّم ...",
+    "t": 301,
+    "use": "Let me call the backend team.",
+    "useAr": "خليني أكلّم تيم الباك إند.",
+    "hit": "Let me call your manager"
+   },
+   {
+    "en": "You must be ...",
+    "ar": "أكيد انت ...",
+    "t": 344,
+    "use": "You must be the new designer!",
+    "useAr": "أكيد انتي الديزاينر الجديدة!",
+    "hit": "You must be Emma"
+   },
+   {
+    "en": "Welcome to our team",
+    "ar": "أهلًا بيك في التيم",
+    "t": 350,
+    "use": "Welcome to our team, Ahmed!",
+    "useAr": "أهلًا بيك في التيم يا أحمد!"
+   },
+   {
+    "en": "I'm really happy to be here",
+    "ar": "أنا مبسوط جدًا إني هنا",
+    "t": 355,
+    "use": "Thanks for having me. I'm really happy to be here.",
+    "useAr": "شكرًا إنكم استضفتوني. أنا مبسوط جدًا إني هنا."
+   },
+   {
+    "en": "Let me introduce you to ...",
+    "ar": "خليني أعرّفك على ...",
+    "t": 429,
+    "use": "Let me introduce you to our client.",
+    "useAr": "خليني أعرّفك على العميل بتاعنا.",
+    "hit": "Let me introduce you to your colleagues"
+   },
+   {
+    "en": "I work in ...",
+    "ar": "بشتغل في (مجال/قسم) ...",
+    "t": 469,
+    "use": "I work in fintech.",
+    "useAr": "بشتغل في مجال الفينتك.",
+    "hit": "I work in social media marketing"
+   },
+   {
+    "en": "Where are you from?",
+    "ar": "انت منين؟",
+    "t": 473,
+    "use": "Where are you from? Which city?",
+    "useAr": "انت منين؟ من أنهي مدينة؟"
+   },
+   {
+    "en": "I handle ...",
+    "ar": "أنا المسؤول عن ...",
+    "t": 493,
+    "use": "I handle the frontend of the app.",
+    "useAr": "أنا المسؤول عن الفرونت إند في الأبلكيشن.",
+    "hit": "I handle email marketing"
+   },
+   {
+    "en": "That's amazing",
+    "ar": "ده تحفة / حلو جدًا",
+    "t": 506,
+    "use": "You fixed it in one hour? That's amazing!",
+    "useAr": "صلّحتها في ساعة؟ ده تحفة!"
+   },
+   {
+    "en": "We're so happy to have you",
+    "ar": "إحنا مبسوطين إنك معانا",
+    "t": 531,
+    "use": "We're so happy to have you on the project.",
+    "useAr": "إحنا مبسوطين إنك معانا في المشروع.",
+    "hit": "We're so happy to have you in our team"
+   },
+   {
+    "en": "not as scary as I thought",
+    "ar": "مش مخيف زي ما كنت فاكر",
+    "t": 546,
+    "use": "The interview was not as scary as I thought.",
+    "useAr": "الإنترفيو مكانش مخيف زي ما كنت فاكر.",
+    "hit": "wasn't as scary as she thought"
+   },
+   {
+    "en": "I'm excited to work with you",
+    "ar": "متحمس أشتغل معاكم",
+    "t": 556,
+    "use": "I'm excited to work with you all.",
+    "useAr": "متحمس أشتغل معاكم كلكم."
+   },
+   {
+    "en": "exchange phone numbers",
+    "ar": "يبدّلوا أرقام التليفون",
+    "t": 598,
+    "use": "We exchanged phone numbers after the meeting.",
+    "useAr": "بدّلنا أرقامنا بعد الميتينج.",
+    "hit": "exchanged phone numbers"
+   },
+   {
+    "en": "Nice to meet you",
+    "ar": "فرصة سعيدة",
+    "t": 772,
+    "use": "Hi, I'm Osama. Nice to meet you.",
+    "useAr": "أهلًا، أنا أسامة. فرصة سعيدة."
+   }
+  ],
+  "pronunciation": [
+   {
+    "word": "colleague",
+    "type": "Word stress",
+    "ipa": "/ˈkɑː.liːɡ/",
+    "say": "كا-ليج: الضغط على COL",
+    "tip": "مش co-LEAGUE. والـ gue آخرها «ج» ساكنة.",
+    "t": 429
+   },
+   {
+    "word": "introduce",
+    "type": "Word stress",
+    "ipa": "/ˌɪn.trəˈduːs/",
+    "say": "إن-ترَ-دوس: الضغط على DUCE",
+    "tip": "مش IN-tro-duce.",
+    "t": 429
+   },
+   {
+    "word": "confident",
+    "type": "Word stress",
+    "ipa": "/ˈkɑːn.fɪ.dənt/",
+    "say": "كان-فِ-دِنت: الضغط على CON",
+    "tip": "",
+    "t": 285
+   },
+   {
+    "word": "company",
+    "type": "P /p/",
+    "ipa": "/ˈkʌm.pə.ni/",
+    "say": "كَم-پَ-ني: الـ o = «أَ»، والـ p بنفَس",
+    "tip": "مش kom-bany.",
+    "t": 214
+   },
+   {
+    "word": "marketing",
+    "type": "Flap T",
+    "ipa": "/ˈmɑːr.kɪ.t̬ɪŋ/",
+    "say": "مار-كِ-دِنج (في الأمريكي الـ t زي d خفيفة)",
+    "tip": "",
+    "t": 214
+   },
+   {
+    "word": "department",
+    "type": "P /p/ + stress",
+    "ipa": "/dɪˈpɑːrt.mənt/",
+    "say": "دِ-پارت-مِنت: الضغط على PART",
+    "tip": "مش de-BART-ment.",
+    "t": 282
+   },
+   {
+    "word": "receptionist",
+    "type": "P + stress",
+    "ipa": "/rɪˈsep.ʃən.ɪst/",
+    "say": "ري-سِپ-شِ-نِست: الضغط على SEP",
+    "tip": "",
+    "t": 297
+   },
+   {
+    "word": "comfortable",
+    "type": "Syllables",
+    "ipa": "/ˈkʌmf.tə.bəl/",
+    "say": "كَمف-تَ-بول: ٣ مقاطع",
+    "tip": "مش com-for-ta-ble.",
+    "t": 414
+   },
+   {
+    "word": "three",
+    "type": "TH /θ/",
+    "ipa": "/θriː/",
+    "say": "ثري: لسانك بين سنانك",
+    "tip": "مش tree.",
+    "t": 437
+   },
+   {
+    "word": "walked",
+    "type": "-ed /t/ + silent L",
+    "ipa": "/wɔːkt/",
+    "say": "ووكت: الـ l ساكتة، والـ ed = «ت»",
+    "tip": "مش wal-ked.",
+    "t": 176
+   },
+   {
+    "word": "relaxed",
+    "type": "-ed /t/",
+    "ipa": "/rɪˈlækst/",
+    "say": "رِ-لاكست",
+    "tip": "الـ ed = «ت».",
+    "t": 510
+   },
+   {
+    "word": "realized",
+    "type": "-ed /d/",
+    "ipa": "/ˈriː.ə.laɪzd/",
+    "say": "ري-أ-لايزد",
+    "tip": "الـ ed = «د».",
+    "t": 546
+   },
+   {
+    "word": "excited",
+    "type": "-ed /ɪd/",
+    "ipa": "/ɪkˈsaɪ.tɪd/",
+    "say": "إك-ساي-تِد",
+    "tip": "بعد t الـ ed مقطع زيادة.",
+    "t": 556
+   },
+   {
+    "word": "thought",
+    "type": "TH /θ/ + spelling",
+    "ipa": "/θɔːt/",
+    "say": "ثوت: الـ gh ساكتة",
+    "tip": "مش sot ولا tot.",
+    "t": 546
+   }
+  ],
+  "connected": [
+   {
+    "text": "Can I help you?",
+    "sounds": "ca-nai help-yə?",
+    "rule": "Linking",
+    "ar": "can + I بيتلزقوا: «كانَاي».",
+    "t": 267,
+    "hit": "Can I help you"
+   },
+   {
+    "text": "Let me call your manager",
+    "sounds": "lemme call-yər manager",
+    "rule": "Reduction",
+    "ar": "let me = «لِمي»، و your = «يَر» ضعيفة.",
+    "t": 301,
+    "hit": "Let me call"
+   },
+   {
+    "text": "You must be Emma",
+    "sounds": "yə mus' be Emma",
+    "rule": "Elision",
+    "ar": "الـ t في must بتختفي قبل b.",
+    "t": 344,
+    "hit": "must be"
+   },
+   {
+    "text": "Where are you from?",
+    "sounds": "where-ər-yə from?",
+    "rule": "Weak form",
+    "ar": "are و you بيتقالوا ضعاف: «وير-أر-يَ».",
+    "t": 473,
+    "hit": "Where are you from"
+   },
+   {
+    "text": "I work in social media",
+    "sounds": "ai wor-kin social media",
+    "rule": "Linking",
+    "ar": "work + in = «وُركِن».",
+    "t": 469,
+    "hit": "work in social"
+   },
+   {
+    "text": "Thank you all",
+    "sounds": "thank-yə-wall",
+    "rule": "Linking",
+    "ar": "you + all بيتلزقوا: «يَوول».",
+    "t": 555,
+    "hit": "Thank you all"
+   },
+   {
+    "text": "I'm excited to work with you",
+    "sounds": "I'm ex-sai-did-tə work",
+    "rule": "Flap T + Weak form",
+    "ar": "excited بالأمريكي «إكسايدِد»، و to = «تَ».",
+    "t": 556,
+    "hit": "excited to work"
+   },
+   {
+    "text": "What does Liza work with?",
+    "sounds": "wət-dəz Liza work with?",
+    "rule": "Weak form",
+    "ar": "what does = «واتدَز» سريعة.",
+    "t": 651,
+    "hit": "What does"
+   },
+   {
+    "text": "Nice to meet you",
+    "sounds": "nice-tə mee-chu",
+    "rule": "Assimilation",
+    "ar": "t + you = «تشو»: «ميتشو».",
+    "t": 772,
+    "hit": "Nice to meet you"
+   }
+  ],
+  "writing": [
+   {
+    "q": "Write a short message to introduce yourself to your new team (like on Slack). Use: I'm ..., I work on ..., I'm excited to ...",
+    "ar": "اكتب رسالة قصيرة تعرّف فيها نفسك لتيم جديد (زي على Slack)."
+   }
+  ],
+  "speaking": [
+   {
+    "q": "Introduce yourself to a new team: your name, your job, where you're from.",
+    "ar": "عرّف نفسك لتيم جديد: اسمك، شغلك، انت منين.",
+    "model": "Hi everyone, I'm [your name]. I'm a frontend engineer, and I work in fintech. I'm from [your city]. I'm really happy to be here, and I'm excited to work with you all."
+   },
+   {
+    "q": "Where are you from? Tell me about your hometown.",
+    "ar": "انت منين؟ احكي عن مدينتك.",
+    "model": "I'm from [your city]. It's a big and busy city. I love the food there, and the people are very friendly."
+   },
+   {
+    "q": "Tell me about your first day at a new job. How did you feel?",
+    "ar": "احكي عن أول يوم في شغل جديد. كنت حاسس بإيه؟ (بالماضي)",
+    "model": "On my first day, I was nervous but excited. My manager introduced me to my colleagues. They were kind, and it was not as scary as I thought."
+   }
+  ],
+  "transcript": [
+   {
+    "s": 0,
+    "e": 15,
+    "text": "Welcome to this slow English listening on the topic of introducing yourself and connecting with others."
+   },
+   {
+    "s": 15,
+    "e": 22,
+    "text": "Don't forget to subscribe to my channel so you won't miss my upcoming lessons."
+   },
+   {
+    "s": 22,
+    "e": 26,
+    "text": "And please give this video a like if you find it helpful."
+   },
+   {
+    "s": 26,
+    "e": 31,
+    "text": "Have you ever felt nervous about meeting new people?"
+   },
+   {
+    "s": 31,
+    "e": 42,
+    "text": "In this video, we'll explore the fascinating world of the first impressions and the connections through the story"
+   },
+   {
+    "s": 42,
+    "e": 47,
+    "text": "of Alma, a young woman starting fresh in a new city."
+   },
+   {
+    "s": 47,
+    "e": 56,
+    "text": "This lesson focuses on introducing yourself and connecting with others."
+   },
+   {
+    "s": 56,
+    "e": 66,
+    "text": "essential skills that open doors to friendships, opportunities, and meaningful relationships."
+   },
+   {
+    "s": 66,
+    "e": 72,
+    "text": "I have divided the story into two parts."
+   },
+   {
+    "s": 72,
+    "e": 79,
+    "text": "At the end of each part, we will do a short comprehension exercise."
+   },
+   {
+    "s": 79,
+    "e": 87,
+    "text": "This will help you check on your understanding before we continue with the story."
+   },
+   {
+    "s": 87,
+    "e": 99,
+    "text": "This lesson is part of my natural English learning program based on weekly slow listening videos that help"
+   },
+   {
+    "s": 99,
+    "e": 104,
+    "text": "you learn new vocabulary and phrases."
+   },
+   {
+    "s": 104,
+    "e": 107,
+    "text": "I publish this every Monday."
+   },
+   {
+    "s": 107,
+    "e": 117,
+    "text": "On Thursdays, I release speaking shadowing practice videos only for subscribers."
+   },
+   {
+    "s": 117,
+    "e": 122,
+    "text": "These are perfect for improving fluency."
+   },
+   {
+    "s": 122,
+    "e": 131,
+    "text": "Subscribers also get access to all lessons, PDFs, and extra exercises."
+   },
+   {
+    "s": 131,
+    "e": 140,
+    "text": "You can subscribe by clicking join and you can cancel any time without any commitment."
+   },
+   {
+    "s": 140,
+    "e": 146,
+    "text": "If you want to download the free PDF of this lesson, click the link in the description and"
+   },
+   {
+    "s": 146,
+    "e": 148,
+    "text": "fill out the form."
+   },
+   {
+    "s": 148,
+    "e": 153,
+    "text": "Before we begin, I recommend listening to the story twice."
+   },
+   {
+    "s": 153,
+    "e": 154,
+    "text": "first with subtitles."
+   },
+   {
+    "s": 154,
+    "e": 162,
+    "text": "You can activate them by clicking the CC button at the bottom of your tuba player and the"
+   },
+   {
+    "s": 162,
+    "e": 168,
+    "text": "second time without subtitles to challenge your listening skills."
+   },
+   {
+    "s": 168,
+    "e": 170,
+    "text": "Ready? Let's begin."
+   },
+   {
+    "s": 170,
+    "e": 176,
+    "text": "Part one, a new beginning."
+   },
+   {
+    "s": 176,
+    "e": 183,
+    "text": "Emma walked slowly down the busy street."
+   },
+   {
+    "s": 183,
+    "e": 193,
+    "text": "She carried a small suitcase in one hand and a coffee cup in the other."
+   },
+   {
+    "s": 193,
+    "e": 197,
+    "text": "Today was her first day in London."
+   },
+   {
+    "s": 197,
+    "e": 203,
+    "text": "She was nervous but excited."
+   },
+   {
+    "s": 203,
+    "e": 208,
+    "text": "Emma was 25 years old."
+   },
+   {
+    "s": 208,
+    "e": 214,
+    "text": "She came from a small town in the countryside."
+   },
+   {
+    "s": 214,
+    "e": 224,
+    "text": "Now she was starting a new job at a marketing company in the big city."
+   },
+   {
+    "s": 224,
+    "e": 226,
+    "text": "Everything felt different here."
+   },
+   {
+    "s": 226,
+    "e": 238,
+    "text": "the tall buildings, the fast cars, and all the people walking quickly."
+   },
+   {
+    "s": 238,
+    "e": 244,
+    "text": "She stopped in front of a modern office building."
+   },
+   {
+    "s": 244,
+    "e": 250,
+    "text": "This was her new workplace."
+   },
+   {
+    "s": 250,
+    "e": 257,
+    "text": "Emma took a deep breath and walked inside."
+   },
+   {
+    "s": 257,
+    "e": 260,
+    "text": "The lobby was bright and clean."
+   },
+   {
+    "s": 260,
+    "e": 267,
+    "text": "A friendly woman sat behind a reception desk."
+   },
+   {
+    "s": 267,
+    "e": 269,
+    "text": "\"Good morning. Can I help you?\""
+   },
+   {
+    "s": 269,
+    "e": 275,
+    "text": "the woman asked with a warm smile."
+   },
+   {
+    "s": 275,
+    "e": 279,
+    "text": "\"Hello, I'm Emma Collins."
+   },
+   {
+    "s": 279,
+    "e": 282,
+    "text": "Today is my first day."
+   },
+   {
+    "s": 282,
+    "e": 293,
+    "text": "I'm starting work in the marketing department, Emma said, trying to sound confident."
+   },
+   {
+    "s": 293,
+    "e": 297,
+    "text": "Welcome to the company, Emma."
+   },
+   {
+    "s": 297,
+    "e": 301,
+    "text": "I'm Sarah the receptionist."
+   },
+   {
+    "s": 301,
+    "e": 305,
+    "text": "Let me call your manager."
+   },
+   {
+    "s": 305,
+    "e": 308,
+    "text": "While Emma waited."
+   },
+   {
+    "s": 308,
+    "e": 312,
+    "text": "She looked around the lobby."
+   },
+   {
+    "s": 312,
+    "e": 320,
+    "text": "Other employers walked past talking and laughing together."
+   },
+   {
+    "s": 320,
+    "e": 324,
+    "text": "She hoped she would make friends here."
+   },
+   {
+    "s": 324,
+    "e": 331,
+    "text": "Making connections with new people was important to her."
+   },
+   {
+    "s": 331,
+    "e": 336,
+    "text": "A tall man with glasses came down the stairs."
+   },
+   {
+    "s": 336,
+    "e": 344,
+    "text": "He walked towards Emma with a big smile."
+   },
+   {
+    "s": 344,
+    "e": 346,
+    "text": "You must be Emma."
+   },
+   {
+    "s": 346,
+    "e": 350,
+    "text": "I'm David, your manager."
+   },
+   {
+    "s": 350,
+    "e": 354,
+    "text": "Welcome to our team."
+   },
+   {
+    "s": 354,
+    "e": 355,
+    "text": "Thank you, David."
+   },
+   {
+    "s": 355,
+    "e": 364,
+    "text": "I'm really happy to be here, Emma replied, shaking his hand."
+   },
+   {
+    "s": 364,
+    "e": 371,
+    "text": "Checkpoint one. Where does Emma come from?"
+   },
+   {
+    "s": 371,
+    "e": 374,
+    "text": "A a big city."
+   },
+   {
+    "s": 374,
+    "e": 382,
+    "text": "B a small town."
+   },
+   {
+    "s": 382,
+    "e": 385,
+    "text": "A small town."
+   },
+   {
+    "s": 385,
+    "e": 388,
+    "text": "B. Who is Sarah?"
+   },
+   {
+    "s": 388,
+    "e": 397,
+    "text": "Emma's manager or the receptionist."
+   },
+   {
+    "s": 397,
+    "e": 400,
+    "text": "Be the receptionist."
+   },
+   {
+    "s": 400,
+    "e": 402,
+    "text": "Let's continue with the story."
+   },
+   {
+    "s": 402,
+    "e": 408,
+    "text": "Part two. Making connections."
+   },
+   {
+    "s": 408,
+    "e": 414,
+    "text": "David showed Emma around the office."
+   },
+   {
+    "s": 414,
+    "e": 418,
+    "text": "It was modern and comfortable."
+   },
+   {
+    "s": 418,
+    "e": 423,
+    "text": "There were large windows with views of the city."
+   },
+   {
+    "s": 423,
+    "e": 429,
+    "text": "Emma saw many people working at their desks."
+   },
+   {
+    "s": 429,
+    "e": 437,
+    "text": "\"Let me introduce you to your colleagues,\" David said."
+   },
+   {
+    "s": 437,
+    "e": 443,
+    "text": "They stopped at a group of desks where three people were working."
+   },
+   {
+    "s": 443,
+    "e": 451,
+    "text": "A young woman with short brown hair looked up and smiled."
+   },
+   {
+    "s": 451,
+    "e": 459,
+    "text": "\"Everyone, this is Emma Collins, our new team member,\" David announced."
+   },
+   {
+    "s": 459,
+    "e": 469,
+    "text": "\"Hi, Emma. I'm Liisa, the woman said, standing up to shake Emma's hand."
+   },
+   {
+    "s": 469,
+    "e": 473,
+    "text": "I work in social media marketing."
+   },
+   {
+    "s": 473,
+    "e": 476,
+    "text": "Where are you from?"
+   },
+   {
+    "s": 476,
+    "e": 482,
+    "text": "I'm from a small town called Milfield."
+   },
+   {
+    "s": 482,
+    "e": 484,
+    "text": "It's very different from London."
+   },
+   {
+    "s": 484,
+    "e": 493,
+    "text": "Emma laughed. A man with curly hair joined the conversation."
+   },
+   {
+    "s": 493,
+    "e": 499,
+    "text": "I'm Tom. I handle email marketing."
+   },
+   {
+    "s": 499,
+    "e": 502,
+    "text": "Milfield. I know that place."
+   },
+   {
+    "s": 502,
+    "e": 506,
+    "text": "My grandma lives there."
+   },
+   {
+    "s": 506,
+    "e": 510,
+    "text": "Really? That's amazing."
+   },
+   {
+    "s": 510,
+    "e": 514,
+    "text": "Emma said, feeling more relaxed now."
+   },
+   {
+    "s": 514,
+    "e": 525,
+    "text": "The third person, a woman with long black hair, also introduced herself."
+   },
+   {
+    "s": 525,
+    "e": 531,
+    "text": "I'm Priya. I work on website content."
+   },
+   {
+    "s": 531,
+    "e": 537,
+    "text": "We're so happy to have you in our team."
+   },
+   {
+    "s": 537,
+    "e": 540,
+    "text": "Emma felt warm inside."
+   },
+   {
+    "s": 540,
+    "e": 546,
+    "text": "These people seemed kind and friendly."
+   },
+   {
+    "s": 546,
+    "e": 555,
+    "text": "She realized that introducing herself wasn't as scary as she thought."
+   },
+   {
+    "s": 555,
+    "e": 556,
+    "text": "Thank you all."
+   },
+   {
+    "s": 556,
+    "e": 564,
+    "text": "I'm excited to work with you and learn from everyone."
+   },
+   {
+    "s": 564,
+    "e": 579,
+    "text": "Emma said during lunch, Liisa invited Emma to join her and some other colleagues at a nearby cafe."
+   },
+   {
+    "s": 579,
+    "e": 587,
+    "text": "They talked about their hobbies, their families, and their work."
+   },
+   {
+    "s": 587,
+    "e": 598,
+    "text": "Emma shared stories about her life in Mefield and everyone listened with interest."
+   },
+   {
+    "s": 598,
+    "e": 610,
+    "text": "By the end of her first day, Emma had exchanged phone numbers with three new colleagues."
+   },
+   {
+    "s": 610,
+    "e": 615,
+    "text": "She felt proud of herself."
+   },
+   {
+    "s": 615,
+    "e": 627,
+    "text": "Moving to a new city was challenging, but connecting with other people made everything easier."
+   },
+   {
+    "s": 627,
+    "e": 635,
+    "text": "As Emma walked back to her small apartment that evening, she smiled."
+   },
+   {
+    "s": 635,
+    "e": 644,
+    "text": "Tomorrow will be another day of new experiences and new friendships."
+   },
+   {
+    "s": 644,
+    "e": 651,
+    "text": "She was ready for this new chapter in her life."
+   },
+   {
+    "s": 651,
+    "e": 657,
+    "text": "Checkpoint two. What does Liza work with?"
+   },
+   {
+    "s": 657,
+    "e": 660,
+    "text": "A. Social media marketing."
+   },
+   {
+    "s": 660,
+    "e": 667,
+    "text": "B. Email marketing."
+   },
+   {
+    "s": 667,
+    "e": 672,
+    "text": "Exactly. A. Social media marketing."
+   },
+   {
+    "s": 672,
+    "e": 677,
+    "text": "How does Emma feel at the end of the day?"
+   },
+   {
+    "s": 677,
+    "e": 688,
+    "text": "Sad and lonely or happy and proud?"
+   },
+   {
+    "s": 688,
+    "e": 691,
+    "text": "Be happy and proud."
+   },
+   {
+    "s": 691,
+    "e": 693,
+    "text": "Congratulations. Well done."
+   },
+   {
+    "s": 693,
+    "e": 700,
+    "text": "You've successfully completed this listening exercise."
+   },
+   {
+    "s": 700,
+    "e": 707,
+    "text": "Your English listening skills are improving with every lesson."
+   },
+   {
+    "s": 707,
+    "e": 716,
+    "text": "Let me recap the four main vocabulary words and the four key phrases from today's stories about introducing"
+   },
+   {
+    "s": 716,
+    "e": 719,
+    "text": "yourself and connecting with others."
+   },
+   {
+    "s": 719,
+    "e": 731,
+    "text": "Key vocabulary. Introduce to present someone or yourself to others for the first time."
+   },
+   {
+    "s": 731,
+    "e": 737,
+    "text": "Colleague, a person you work with."
+   },
+   {
+    "s": 737,
+    "e": 744,
+    "text": "Confident. Feeling sure about yourself and your abilities."
+   },
+   {
+    "s": 744,
+    "e": 750,
+    "text": "Connection. A relationship or bond with another person."
+   },
+   {
+    "s": 750,
+    "e": 755,
+    "text": "Let's look at some key phrases."
+   },
+   {
+    "s": 755,
+    "e": 760,
+    "text": "I'm That's the basic way to introduce yourself."
+   },
+   {
+    "s": 760,
+    "e": 764,
+    "text": "I'm Maria. I'm Emma."
+   },
+   {
+    "s": 764,
+    "e": 767,
+    "text": "Where are you from?"
+   },
+   {
+    "s": 767,
+    "e": 772,
+    "text": "This is a common question when meeting someone new."
+   },
+   {
+    "s": 772,
+    "e": 775,
+    "text": "Nice to meet you."
+   },
+   {
+    "s": 775,
+    "e": 780,
+    "text": "A polite expression when meeting someone for the first time."
+   },
+   {
+    "s": 780,
+    "e": 782,
+    "text": "I'm excited to work with you."
+   },
+   {
+    "s": 782,
+    "e": 788,
+    "text": "This is a way of showing enthusiasm about future collaborations."
+   },
+   {
+    "s": 788,
+    "e": 790,
+    "text": "Thank you for watching."
+   },
+   {
+    "s": 790,
+    "e": 796,
+    "text": "Remember to subscribe to my channel to stay updated on new lessons."
+   },
+   {
+    "s": 796,
+    "e": 804,
+    "text": "Also, if you want to see my speaking shattering practice videos and have access to all the free"
+   },
+   {
+    "s": 804,
+    "e": 809,
+    "text": "PDFs of the lessons, don't forget to join my channel."
+   },
+   {
+    "s": 809,
+    "e": 812,
+    "text": "See you in the next video."
+   },
+   {
+    "s": 812,
+    "e": 816,
+    "text": "Bye-bye."
+   }
+  ]
+ },
  "erjMgola4fQ": {
   "v": "erjMgola4fQ",
   "title": "A1 English Listening Practice - Language Learning",

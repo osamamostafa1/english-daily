@@ -1,5 +1,687 @@
 // Transcripts you pasted. Copied here automatically by the local app.
 window.ED_TRANSCRIPTS = {
+ "6vhh_XjU-7A": [
+  {
+   "s": 0,
+   "e": 15,
+   "text": "Welcome to this slow English listening on the topic of introducing yourself and connecting with others."
+  },
+  {
+   "s": 15,
+   "e": 22,
+   "text": "Don't forget to subscribe to my channel so you won't miss my upcoming lessons."
+  },
+  {
+   "s": 22,
+   "e": 26.54,
+   "text": "And please give this video a like if you find it helpful."
+  },
+  {
+   "s": 26.29,
+   "e": 31.58,
+   "text": "Have you ever felt nervous about meeting new people?"
+  },
+  {
+   "s": 31.33,
+   "e": 42.39,
+   "text": "In this video, we'll explore the fascinating world of the first impressions and the connections through the story"
+  },
+  {
+   "s": 42.14,
+   "e": 47.82,
+   "text": "of Alma, a young woman starting fresh in a new city."
+  },
+  {
+   "s": 47.57,
+   "e": 56,
+   "text": "This lesson focuses on introducing yourself and connecting with others."
+  },
+  {
+   "s": 56,
+   "e": 66,
+   "text": "essential skills that open doors to friendships, opportunities, and meaningful relationships."
+  },
+  {
+   "s": 66,
+   "e": 72,
+   "text": "I have divided the story into two parts."
+  },
+  {
+   "s": 72,
+   "e": 79,
+   "text": "At the end of each part, we will do a short comprehension exercise."
+  },
+  {
+   "s": 79,
+   "e": 87.5,
+   "text": "This will help you check on your understanding before we continue with the story."
+  },
+  {
+   "s": 87.25,
+   "e": 99.92,
+   "text": "This lesson is part of my natural English learning program based on weekly slow listening videos that help"
+  },
+  {
+   "s": 99.67,
+   "e": 104,
+   "text": "you learn new vocabulary and phrases."
+  },
+  {
+   "s": 104,
+   "e": 107.58,
+   "text": "I publish this every Monday."
+  },
+  {
+   "s": 107.33,
+   "e": 117,
+   "text": "On Thursdays, I release speaking shadowing practice videos only for subscribers."
+  },
+  {
+   "s": 117,
+   "e": 122,
+   "text": "These are perfect for improving fluency."
+  },
+  {
+   "s": 122,
+   "e": 131,
+   "text": "Subscribers also get access to all lessons, PDFs, and extra exercises."
+  },
+  {
+   "s": 131,
+   "e": 140,
+   "text": "You can subscribe by clicking join and you can cancel any time without any commitment."
+  },
+  {
+   "s": 140,
+   "e": 146.25,
+   "text": "If you want to download the free PDF of this lesson, click the link in the description and"
+  },
+  {
+   "s": 146,
+   "e": 148,
+   "text": "fill out the form."
+  },
+  {
+   "s": 148,
+   "e": 153,
+   "text": "Before we begin, I recommend listening to the story twice."
+  },
+  {
+   "s": 153,
+   "e": 154.75,
+   "text": "first with subtitles."
+  },
+  {
+   "s": 154.5,
+   "e": 162,
+   "text": "You can activate them by clicking the CC button at the bottom of your tuba player and the"
+  },
+  {
+   "s": 162,
+   "e": 168,
+   "text": "second time without subtitles to challenge your listening skills."
+  },
+  {
+   "s": 168,
+   "e": 170.39,
+   "text": "Ready? Let's begin."
+  },
+  {
+   "s": 170.14,
+   "e": 176,
+   "text": "Part one, a new beginning."
+  },
+  {
+   "s": 176,
+   "e": 183,
+   "text": "Emma walked slowly down the busy street."
+  },
+  {
+   "s": 183,
+   "e": 193,
+   "text": "She carried a small suitcase in one hand and a coffee cup in the other."
+  },
+  {
+   "s": 193,
+   "e": 197,
+   "text": "Today was her first day in London."
+  },
+  {
+   "s": 197,
+   "e": 203,
+   "text": "She was nervous but excited."
+  },
+  {
+   "s": 203,
+   "e": 208,
+   "text": "Emma was 25 years old."
+  },
+  {
+   "s": 208,
+   "e": 214,
+   "text": "She came from a small town in the countryside."
+  },
+  {
+   "s": 214,
+   "e": 224,
+   "text": "Now she was starting a new job at a marketing company in the big city."
+  },
+  {
+   "s": 224,
+   "e": 226.92,
+   "text": "Everything felt different here."
+  },
+  {
+   "s": 226.67,
+   "e": 238,
+   "text": "the tall buildings, the fast cars, and all the people walking quickly."
+  },
+  {
+   "s": 238,
+   "e": 244,
+   "text": "She stopped in front of a modern office building."
+  },
+  {
+   "s": 244,
+   "e": 250,
+   "text": "This was her new workplace."
+  },
+  {
+   "s": 250,
+   "e": 257,
+   "text": "Emma took a deep breath and walked inside."
+  },
+  {
+   "s": 257,
+   "e": 260.68,
+   "text": "The lobby was bright and clean."
+  },
+  {
+   "s": 260.43,
+   "e": 267,
+   "text": "A friendly woman sat behind a reception desk."
+  },
+  {
+   "s": 267,
+   "e": 269.82,
+   "text": "\"Good morning. Can I help you?\""
+  },
+  {
+   "s": 269.57,
+   "e": 275,
+   "text": "the woman asked with a warm smile."
+  },
+  {
+   "s": 275,
+   "e": 279,
+   "text": "\"Hello, I'm Emma Collins."
+  },
+  {
+   "s": 279,
+   "e": 282,
+   "text": "Today is my first day."
+  },
+  {
+   "s": 282,
+   "e": 293,
+   "text": "I'm starting work in the marketing department, Emma said, trying to sound confident."
+  },
+  {
+   "s": 293,
+   "e": 297,
+   "text": "Welcome to the company, Emma."
+  },
+  {
+   "s": 297,
+   "e": 301,
+   "text": "I'm Sarah the receptionist."
+  },
+  {
+   "s": 301,
+   "e": 305,
+   "text": "Let me call your manager."
+  },
+  {
+   "s": 305,
+   "e": 308,
+   "text": "While Emma waited."
+  },
+  {
+   "s": 308,
+   "e": 312,
+   "text": "She looked around the lobby."
+  },
+  {
+   "s": 312,
+   "e": 320,
+   "text": "Other employers walked past talking and laughing together."
+  },
+  {
+   "s": 320,
+   "e": 324,
+   "text": "She hoped she would make friends here."
+  },
+  {
+   "s": 324,
+   "e": 331,
+   "text": "Making connections with new people was important to her."
+  },
+  {
+   "s": 331,
+   "e": 336.96,
+   "text": "A tall man with glasses came down the stairs."
+  },
+  {
+   "s": 336.71,
+   "e": 344,
+   "text": "He walked towards Emma with a big smile."
+  },
+  {
+   "s": 344,
+   "e": 347.11,
+   "text": "You must be Emma."
+  },
+  {
+   "s": 346.86,
+   "e": 350.25,
+   "text": "I'm David, your manager."
+  },
+  {
+   "s": 350,
+   "e": 354,
+   "text": "Welcome to our team."
+  },
+  {
+   "s": 354,
+   "e": 356.13,
+   "text": "Thank you, David."
+  },
+  {
+   "s": 355.88,
+   "e": 364,
+   "text": "I'm really happy to be here, Emma replied, shaking his hand."
+  },
+  {
+   "s": 364,
+   "e": 371,
+   "text": "Checkpoint one. Where does Emma come from?"
+  },
+  {
+   "s": 371,
+   "e": 374,
+   "text": "A a big city."
+  },
+  {
+   "s": 374,
+   "e": 381,
+   "text": "B a small town."
+  },
+  {
+   "s": 382,
+   "e": 385.25,
+   "text": "A small town."
+  },
+  {
+   "s": 385,
+   "e": 388,
+   "text": "B. Who is Sarah?"
+  },
+  {
+   "s": 388,
+   "e": 396,
+   "text": "Emma's manager or the receptionist."
+  },
+  {
+   "s": 397,
+   "e": 400,
+   "text": "Be the receptionist."
+  },
+  {
+   "s": 400,
+   "e": 403.11,
+   "text": "Let's continue with the story."
+  },
+  {
+   "s": 402.86,
+   "e": 408,
+   "text": "Part two. Making connections."
+  },
+  {
+   "s": 408,
+   "e": 414,
+   "text": "David showed Emma around the office."
+  },
+  {
+   "s": 414,
+   "e": 418,
+   "text": "It was modern and comfortable."
+  },
+  {
+   "s": 418,
+   "e": 423.96,
+   "text": "There were large windows with views of the city."
+  },
+  {
+   "s": 423.71,
+   "e": 430.13,
+   "text": "Emma saw many people working at their desks."
+  },
+  {
+   "s": 429.88,
+   "e": 437,
+   "text": "\"Let me introduce you to your colleagues,\" David said."
+  },
+  {
+   "s": 437,
+   "e": 444.11,
+   "text": "They stopped at a group of desks where three people were working."
+  },
+  {
+   "s": 443.86,
+   "e": 451.75,
+   "text": "A young woman with short brown hair looked up and smiled."
+  },
+  {
+   "s": 451.5,
+   "e": 459.75,
+   "text": "\"Everyone, this is Emma Collins, our new team member,\" David announced."
+  },
+  {
+   "s": 459.5,
+   "e": 469,
+   "text": "\"Hi, Emma. I'm Liisa, the woman said, standing up to shake Emma's hand."
+  },
+  {
+   "s": 469,
+   "e": 473,
+   "text": "I work in social media marketing."
+  },
+  {
+   "s": 473,
+   "e": 476,
+   "text": "Where are you from?"
+  },
+  {
+   "s": 476,
+   "e": 482,
+   "text": "I'm from a small town called Milfield."
+  },
+  {
+   "s": 482,
+   "e": 484.75,
+   "text": "It's very different from London."
+  },
+  {
+   "s": 484.5,
+   "e": 493,
+   "text": "Emma laughed. A man with curly hair joined the conversation."
+  },
+  {
+   "s": 493,
+   "e": 499.25,
+   "text": "I'm Tom. I handle email marketing."
+  },
+  {
+   "s": 499,
+   "e": 502.54,
+   "text": "Milfield. I know that place."
+  },
+  {
+   "s": 502.29,
+   "e": 506,
+   "text": "My grandma lives there."
+  },
+  {
+   "s": 506,
+   "e": 510,
+   "text": "Really? That's amazing."
+  },
+  {
+   "s": 510,
+   "e": 514.54,
+   "text": "Emma said, feeling more relaxed now."
+  },
+  {
+   "s": 514.29,
+   "e": 525,
+   "text": "The third person, a woman with long black hair, also introduced herself."
+  },
+  {
+   "s": 525,
+   "e": 531,
+   "text": "I'm Priya. I work on website content."
+  },
+  {
+   "s": 531,
+   "e": 537,
+   "text": "We're so happy to have you in our team."
+  },
+  {
+   "s": 537,
+   "e": 540,
+   "text": "Emma felt warm inside."
+  },
+  {
+   "s": 540,
+   "e": 546,
+   "text": "These people seemed kind and friendly."
+  },
+  {
+   "s": 546,
+   "e": 555,
+   "text": "She realized that introducing herself wasn't as scary as she thought."
+  },
+  {
+   "s": 555,
+   "e": 556.75,
+   "text": "Thank you all."
+  },
+  {
+   "s": 556.5,
+   "e": 564.96,
+   "text": "I'm excited to work with you and learn from everyone."
+  },
+  {
+   "s": 564.71,
+   "e": 579,
+   "text": "Emma said during lunch, Liisa invited Emma to join her and some other colleagues at a nearby cafe."
+  },
+  {
+   "s": 579,
+   "e": 587,
+   "text": "They talked about their hobbies, their families, and their work."
+  },
+  {
+   "s": 587,
+   "e": 598,
+   "text": "Emma shared stories about her life in Mefield and everyone listened with interest."
+  },
+  {
+   "s": 598,
+   "e": 610,
+   "text": "By the end of her first day, Emma had exchanged phone numbers with three new colleagues."
+  },
+  {
+   "s": 610,
+   "e": 615,
+   "text": "She felt proud of herself."
+  },
+  {
+   "s": 615,
+   "e": 627,
+   "text": "Moving to a new city was challenging, but connecting with other people made everything easier."
+  },
+  {
+   "s": 627,
+   "e": 635,
+   "text": "As Emma walked back to her small apartment that evening, she smiled."
+  },
+  {
+   "s": 635,
+   "e": 644,
+   "text": "Tomorrow will be another day of new experiences and new friendships."
+  },
+  {
+   "s": 644,
+   "e": 651,
+   "text": "She was ready for this new chapter in her life."
+  },
+  {
+   "s": 651,
+   "e": 657,
+   "text": "Checkpoint two. What does Liza work with?"
+  },
+  {
+   "s": 657,
+   "e": 660,
+   "text": "A. Social media marketing."
+  },
+  {
+   "s": 660,
+   "e": 667,
+   "text": "B. Email marketing."
+  },
+  {
+   "s": 667,
+   "e": 672,
+   "text": "Exactly. A. Social media marketing."
+  },
+  {
+   "s": 672,
+   "e": 677,
+   "text": "How does Emma feel at the end of the day?"
+  },
+  {
+   "s": 677,
+   "e": 686,
+   "text": "Sad and lonely or happy and proud?"
+  },
+  {
+   "s": 688,
+   "e": 691.45,
+   "text": "Be happy and proud."
+  },
+  {
+   "s": 691.2,
+   "e": 693.85,
+   "text": "Congratulations. Well done."
+  },
+  {
+   "s": 693.6,
+   "e": 700,
+   "text": "You've successfully completed this listening exercise."
+  },
+  {
+   "s": 700,
+   "e": 707,
+   "text": "Your English listening skills are improving with every lesson."
+  },
+  {
+   "s": 707,
+   "e": 716,
+   "text": "Let me recap the four main vocabulary words and the four key phrases from today's stories about introducing"
+  },
+  {
+   "s": 716,
+   "e": 719.58,
+   "text": "yourself and connecting with others."
+  },
+  {
+   "s": 719.33,
+   "e": 731,
+   "text": "Key vocabulary. Introduce to present someone or yourself to others for the first time."
+  },
+  {
+   "s": 731,
+   "e": 737,
+   "text": "Colleague, a person you work with."
+  },
+  {
+   "s": 737,
+   "e": 744,
+   "text": "Confident. Feeling sure about yourself and your abilities."
+  },
+  {
+   "s": 744,
+   "e": 750.96,
+   "text": "Connection. A relationship or bond with another person."
+  },
+  {
+   "s": 750.71,
+   "e": 755,
+   "text": "Let's look at some key phrases."
+  },
+  {
+   "s": 755,
+   "e": 760.25,
+   "text": "I'm That's the basic way to introduce yourself."
+  },
+  {
+   "s": 760,
+   "e": 764,
+   "text": "I'm Maria. I'm Emma."
+  },
+  {
+   "s": 764,
+   "e": 767,
+   "text": "Where are you from?"
+  },
+  {
+   "s": 767,
+   "e": 772,
+   "text": "This is a common question when meeting someone new."
+  },
+  {
+   "s": 772,
+   "e": 775,
+   "text": "Nice to meet you."
+  },
+  {
+   "s": 775,
+   "e": 780.25,
+   "text": "A polite expression when meeting someone for the first time."
+  },
+  {
+   "s": 780,
+   "e": 782.75,
+   "text": "I'm excited to work with you."
+  },
+  {
+   "s": 782.5,
+   "e": 788,
+   "text": "This is a way of showing enthusiasm about future collaborations."
+  },
+  {
+   "s": 788,
+   "e": 790.25,
+   "text": "Thank you for watching."
+  },
+  {
+   "s": 790,
+   "e": 796,
+   "text": "Remember to subscribe to my channel to stay updated on new lessons."
+  },
+  {
+   "s": 796,
+   "e": 805.13,
+   "text": "Also, if you want to see my speaking shattering practice videos and have access to all the free"
+  },
+  {
+   "s": 804.88,
+   "e": 809.68,
+   "text": "PDFs of the lessons, don't forget to join my channel."
+  },
+  {
+   "s": 809.43,
+   "e": 812,
+   "text": "See you in the next video."
+  },
+  {
+   "s": 812,
+   "e": 816,
+   "text": "Bye-bye."
+  }
+ ],
  "erjMgola4fQ": [
   {
    "s": 0,
