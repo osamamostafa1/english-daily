@@ -1,0 +1,2 @@
+// Your progress from the Node version. Used only the first time this browser opens the app.
+window.ED_SEED_PROGRESS = {"level": "A1", "done": {}, "days": ["2026-12-29"], "words": [], "steps": {"erjMgola4fQ": {"picked": ["nervous", "frustrated", "pronunciation", "spend time", "improve"], "chunks": "2026-12-29", "sounds": "2026-12-29"}, "qZ8QaAcloC8": {"chunks": "2026-12-29", "sounds": "2026-12-29"}, "FD-rEVsPfjg": {}, "OX-XEa50fFw": {}, "ZAl5PKfYcaQ": {}, "gOMypAhVaXE": {}}};

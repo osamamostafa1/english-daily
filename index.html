@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Daily</title>
+<meta name="theme-color" content="#ef233c">
+<script>try{const t=localStorage.getItem("edTheme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="file-note" class="filenote hide">فاتح الملف مباشرة. لو الفيديو مش بيشتغل: افتح الفولدر في VS Code ودوس <b>Go Live</b> (Live Server)، أو افتحه من GitHub Pages.</div>
+<header>
+  <a class="brand" href="#home"><i></i><span>English <b>Daily</b></span></a>
+  <nav id="levels"></nav>
+  <a class="navlink" href="#words">⭐ كلماتي</a>
+  <button class="theme" id="theme" title="Dark / Light" aria-label="غيّر الألوان"><span>🌙</span></button>
+</header>
+
+<main id="view-home" class="view">
+  <section class="today">
+    <div class="today-card">
+      <div class="today-txt">
+        <span class="lbl" id="t-level"></span>
+        <h1 id="t-title">بيحمّل الفيديوهات…</h1>
+        <div class="lbl" id="t-src"></div>
+        <div class="row t-cta"><a id="t-go"><button class="btn white">ابدأ درس النهارده ←</button></a><span class="lbl" id="t-count"></span></div>
+      </div>
+      <a class="today-thumb"><img id="t-img" alt=""><span class="ring" id="t-ring" style="--p:0"><b id="t-pct">0%</b></span></a>
+    </div>
+    <div class="stats">
+      <div class="st fire"><i>🔥</i><b id="s-streak">0</b><span>أيام ورا بعض</span></div>
+      <div class="st ok"><i>✅</i><b id="s-done">0</b><span>دروس خلصتها</span></div>
+      <a class="st st-star" href="#words"><i>⭐</i><b id="s-words">0</b><span>كلمات محفوظة</span></a>
+    </div>
+  </section>
+  <section class="steps">
+    <div><b>1</b><span>Listen</span>اتفرج مرتين: من غير ترجمة، وبيها.</div>
+    <div><b>2</b><span>Keywords</span>اختار ٥ كلمات واحفظها ⭐</div>
+    <div><b>3</b><span>Chunks</span>عبارات جاهزة من الفيديو.</div>
+    <div><b>4</b><span>Tenses</span>الأزمنة بأمثلة من الفيديو.</div>
+    <div><b>5</b><span>Pronunciation</span>النطق والكلام المتوصّل.</div>
+    <div><b>6</b><span>Writing</span>اكتب فوق الجملة وفقرة صغيرة.</div>
+    <div><b>7</b><span>Shadowing</span>قول ورا الفيديو، والمايك بيصحّح.</div>
+  </section>
+  <h2 id="lv-title"></h2>
+  <p class="muted" id="lv-about"></p>
+  <div class="vgrid" id="vgrid"></div>
+</main>
+
+<main id="view-lesson" class="view hide">
+  <div class="lesson">
+    <div class="left">
+      <div class="stage" id="stage">
+      <div class="player-wrap"><div id="player"></div><div class="subtitle" id="subtitle"></div></div>
+      <div class="row ctl">
+        <button id="p-play" class="btn red">▶ شغّل</button>
+        <button id="p-back">⟲ ٥ ثواني</button>
+        <button id="p-fwd">٥ ثواني ⟳</button>
+        <button id="p-speed">السرعة 1x</button>
+      </div>
+      <div class="row ctl seekrow"><input type="range" id="p-bar" min="0" max="1000" value="0"><span id="p-time" class="en">0:00 / 0:00</span></div>
+      <div class="row ctl">
+        <label class="chk"><input type="checkbox" id="p-sub" checked> اظهر الترجمة على الفيديو</label>
+        <button id="p-wide" title="W">▭ وسّع</button>
+        <button id="p-full" title="F">⛶ ملء الشاشة</button>
+      </div>
+      </div>
+      <h2 id="l-title"></h2>
+      <div class="muted" id="l-src"></div>
+      <div class="checklist" id="l-steps"></div>
+      <div id="l-done" class="l-done"></div>
+    </div>
+    <div class="right">
+      <div class="tabs" id="tabs">
+        <button data-t="listen" class="on">Listen</button>
+        <button data-t="words">Keywords</button>
+        <button data-t="chunks">Chunks</button>
+        <button data-t="tenses">Tenses</button>
+        <button data-t="sounds">Pronunciation</button>
+        <button data-t="write">Writing</button>
+        <button data-t="shadow">Shadowing</button>
+      </div>
+      <div id="tab-listen" class="tab"></div>
+      <div id="tab-words" class="tab hide"></div>
+      <div id="tab-tenses" class="tab hide"></div>
+      <div id="tab-chunks" class="tab hide"></div>
+      <div id="tab-sounds" class="tab hide"></div>
+      <div id="tab-write" class="tab hide"></div>
+      <div id="tab-shadow" class="tab hide"></div>
+    </div>
+  </div>
+</main>
+
+<main id="view-words" class="view hide">
+  <div class="w-head"><div><h2>⭐ كلماتي</h2><p class="muted">كل اللي حفظته من الدروس: كلمات، chunks، ونطق. راجعهم كل يوم دقيقتين.</p></div>
+    <button class="btn red big" id="w-review">🃏 راجع</button></div>
+  <div class="w-stats" id="w-stats"></div>
+  <div class="w-tools"><input type="search" id="w-search" placeholder="دوّر في كلماتك…" aria-label="دوّر"><div class="seg" id="w-filters"></div></div>
+  <div id="wlist" class="wgrid"></div>
+  <div class="card backup"><b>نسخة احتياطية</b>
+    <p class="muted">التقدّم والكلمات والدروس متسجلين في المتصفح ده بس. عشان تنقلهم لجهاز تاني (أو تحافظ عليهم): نزّل نسخة، وافتحها على الجهاز التاني.</p>
+    <div class="row"><button class="btn dark" id="bk-save">⬇ نزّل نسخة</button><button id="bk-load">⬆ افتح نسخة</button><input type="file" id="bk-file" accept=".json,application/json" hidden></div></div>
+</main>
+<div id="review" class="review hide" role="dialog" aria-label="مراجعة"></div>
+
+<div class="toast hide" id="toast"></div>
+<script src="data/levels.js"></script>
+<script src="data/lessons.js"></script>
+<script src="data/transcripts.js"></script>
+<script src="data/seed-progress.js"></script>
+<script src="engine.js"></script>
+<script src="localapi.js"></script>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="app.js"></script>
+</body>
+</html>
