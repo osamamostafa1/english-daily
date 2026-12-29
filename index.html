@@ -14,7 +14,8 @@
 <script>try{const t=localStorage.getItem("edTheme");if(t)document.documentElement.dataset.theme=t}catch{}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="style.css">
+<script>document.write('<link rel="stylesheet" href="style.css?v=' + Date.now() + '">')</script>
+<noscript><link rel="stylesheet" href="style.css"></noscript>
 </head>
 <body>
 <div id="file-note" class="filenote hide">فاتح الملف مباشرة. لو الفيديو مش بيشتغل: افتح الفولدر في VS Code ودوس <b>Go Live</b> (Live Server)، أو افتحه من GitHub Pages.</div>
@@ -124,14 +125,13 @@
 <div id="review" class="review hide" role="dialog" aria-label="مراجعة"></div>
 
 <div class="toast hide" id="toast"></div>
-<script src="data/levels.js"></script>
-<script src="data/lessons.js"></script>
-<script src="data/transcripts.js"></script>
-<script src="data/seed-progress.js"></script>
-<script src="engine.js"></script>
-<script src="localapi.js"></script>
 <script src="https://www.youtube.com/iframe_api"></script>
-<script src="interview.js"></script>
-<script src="app.js"></script>
+<!-- load our files with ?v=<now> so the browser never shows an old copy after an update -->
+<script>
+(function () {
+  var v = Date.now(), files = ["data/levels.js", "data/lessons.js", "data/transcripts.js", "data/seed-progress.js", "engine.js", "localapi.js", "interview.js", "app.js"];
+  for (var i = 0; i < files.length; i++) document.write('<script src="' + files[i] + '?v=' + v + '"><\/script>');
+})();
+</script>
 </body>
 </html>
