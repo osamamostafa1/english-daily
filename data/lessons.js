@@ -526,6 +526,610 @@ window.ED_LESSONS = {
    }
   ]
  },
+ "gOMypAhVaXE": {
+  "v": "gOMypAhVaXE",
+  "title": "A2 English Listening Practice - Travel",
+  "level": "A2",
+  "words": [
+   {
+    "word": "prefer",
+    "type": "verb",
+    "phon": "/prɪˈfɜːr/",
+    "ar": "يفضّل",
+    "explain": "prefer A to B أو prefer A more than B. وبعدها اسم أو فعل بـ ing: I prefer working from home.",
+    "t": 53,
+    "quote": "in general I prefer the countryside, the forests or the mountains",
+    "examples": [
+     {
+      "en": "I prefer React to Angular.",
+      "ar": "بفضّل React عن Angular."
+     },
+     {
+      "en": "Do you prefer working from home or from the office?",
+      "ar": "بتفضّل تشتغل من البيت ولا من المكتب؟"
+     }
+    ],
+    "forms": "prefer – preferred – preferred · preference (اسم)"
+   },
+   {
+    "word": "highly recommend",
+    "type": "phrase",
+    "phon": "/ˈhaɪ.li ˌrek.əˈmend/",
+    "ar": "أنصح بيه جدًا",
+    "explain": "الفيديو قال «I highly recommend you to rent» ودي غلطة شائعة. الصح: I recommend renting a car، أو I recommend that you rent a car.",
+    "t": 79,
+    "quote": "I highly recommend you to rent a car and drive through Tuscany",
+    "examples": [
+     {
+      "en": "I highly recommend this course.",
+      "ar": "أنصح بالكورس ده جدًا."
+     },
+     {
+      "en": "I recommend testing it before the release.",
+      "ar": "أنصح إنك تتسته قبل الـ release."
+     }
+    ],
+    "forms": "recommend + ing · recommend that you + verb · recommendation (اسم)"
+   },
+   {
+    "word": "experience",
+    "type": "noun",
+    "phon": "/ɪkˈspɪr.i.əns/",
+    "ar": "تجربة / خبرة",
+    "explain": "تجربة حصلتلك = an experience (بتتعد). خبرة في الشغل = experience (من غير a).",
+    "t": 73,
+    "quote": "it was one of the most incredible experiences I've ever had",
+    "examples": [
+     {
+      "en": "It was a great experience.",
+      "ar": "كانت تجربة حلوة."
+     },
+     {
+      "en": "I have five years of experience in frontend.",
+      "ar": "عندي خمس سنين خبرة في الفرونت إند."
+     }
+    ],
+    "forms": "experiences · experienced (صفة: عنده خبرة)"
+   },
+   {
+    "word": "delay",
+    "type": "noun / verb",
+    "phon": "/dɪˈleɪ/",
+    "ar": "تأخير / يأخّر",
+    "explain": "a delay = تأخير. والفعل: The flight was delayed = الطيارة اتأخرت. كلمة مهمة في الشغل كمان.",
+    "t": 178,
+    "quote": "I have had experiences with long delays and canceled flights",
+    "examples": [
+     {
+      "en": "Sorry for the delay in my reply.",
+      "ar": "آسف على التأخير في الرد."
+     },
+     {
+      "en": "The release was delayed by two days.",
+      "ar": "الـ release اتأخر يومين."
+     }
+    ],
+    "forms": "delay – delayed · without delay = من غير تأخير"
+   },
+   {
+    "word": "disappointed",
+    "type": "adjective",
+    "phon": "/ˌdɪs.əˈpɔɪn.tɪd/",
+    "ar": "محبَط / زعلان (عشان حاجة كانت أقل من المتوقع)",
+    "explain": "disappointed = انت حاسس بالإحباط. disappointing = الحاجة نفسها مخيبة للأمل.",
+    "t": 84,
+    "quote": "trust me, you won't be disappointed",
+    "examples": [
+     {
+      "en": "I was disappointed with the hotel.",
+      "ar": "اتخنقت من الفندق، كان أقل من المتوقع."
+     },
+     {
+      "en": "The results were disappointing.",
+      "ar": "النتايج كانت مخيبة للأمل."
+     }
+    ],
+    "forms": "disappointed (أنا) ≠ disappointing (الحاجة) · disappoint (فعل)"
+   }
+  ],
+  "tenses": [
+   {
+    "name": "Present Perfect",
+    "ar": "المضارع التام",
+    "count": "7",
+    "when": "لتجربة في حياتك من غير وقت محدد، أو حاجة بدأت زمان ولسه مستمرة. أهم زمن في الفيديو ده.",
+    "form": "have / has + V3 (been, taken, had, loved)",
+    "fromVideo": [
+     {
+      "t": 17,
+      "text": "I've always loved traveling"
+     },
+     {
+      "t": 33,
+      "text": "I've been there about six or seven times"
+     },
+     {
+      "t": 63,
+      "text": "I've taken a few different road trips through the US"
+     },
+     {
+      "t": 191,
+      "text": "I haven't had any really bad flights"
+     }
+    ],
+    "more": [
+     {
+      "en": "I've worked on three fintech projects.",
+      "ar": "اشتغلت على تلات مشاريع fintech (لحد دلوقتي)."
+     },
+     {
+      "en": "Have you ever been to Italy?",
+      "ar": "عمرك رحت إيطاليا؟"
+     }
+    ],
+    "tip": "مع وقت محدد في الماضي استخدم الماضي البسيط: I went to Italy last year، مش I have gone to Italy last year."
+   },
+   {
+    "name": "Past Simple",
+    "ar": "الماضي البسيط",
+    "count": "+15",
+    "when": "لحاجة حصلت وخلصت في وقت معيّن في الماضي.",
+    "form": "verb-ed (traveled) · فعل شاذ (took, was, had) · didn't + verb",
+    "fromVideo": [
+     {
+      "t": 18,
+      "text": "when I was young, my family and I traveled to Hawaii"
+     },
+     {
+      "t": 66,
+      "text": "I just recently took a road trip through the Tuscany region of Italy"
+     },
+     {
+      "t": 92,
+      "text": "it was my first time backpacking and it wasn't easy"
+     },
+     {
+      "t": 112,
+      "text": "I was bitten by bedbugs when I was in Madrid"
+     }
+    ],
+    "more": [
+     {
+      "en": "Last year I traveled to Alexandria.",
+      "ar": "السنة اللي فاتت سافرت إسكندرية."
+     },
+     {
+      "en": "We didn't take the train.",
+      "ar": "مخدناش القطر."
+     }
+    ],
+    "tip": "I've been (تجربة عامة) ≠ I went (مرة محددة في الماضي)."
+   },
+   {
+    "name": "Present Simple",
+    "ar": "المضارع البسيط",
+    "count": "+12",
+    "when": "للحاجات اللي بتحبها أو بتعملها على طول، والحقايق.",
+    "form": "I/you/we + verb · he/she/it + verb-s",
+    "fromVideo": [
+     {
+      "t": 53,
+      "text": "I prefer the countryside, the forests or the mountains"
+     },
+     {
+      "t": 58,
+      "text": "I love taking camping trips and road trips"
+     },
+     {
+      "t": 125,
+      "text": "I have really sensitive skin"
+     }
+    ],
+    "more": [
+     {
+      "en": "I prefer the mountains.",
+      "ar": "بفضّل الجبال."
+     },
+     {
+      "en": "She travels a lot for work.",
+      "ar": "هي بتسافر كتير عشان الشغل."
+     }
+    ],
+    "tip": "بعد love / like / prefer ينفع فعل بـ ing: I love taking trips."
+   },
+   {
+    "name": "Present Perfect Continuous",
+    "ar": "المضارع التام المستمر",
+    "count": "1",
+    "when": "لحاجة بقالك فترة بتعملها ولسه مستمرة لحد دلوقتي.",
+    "form": "have / has been + verb-ing",
+    "fromVideo": [
+     {
+      "t": 151,
+      "text": "lately I've been staying at Airbnbs"
+     }
+    ],
+    "more": [
+     {
+      "en": "I've been learning English every day.",
+      "ar": "بقالي فترة بتعلم إنجليزي كل يوم."
+     },
+     {
+      "en": "We've been working on this feature for two weeks.",
+      "ar": "بقالنا أسبوعين شغالين على الـ feature دي."
+     }
+    ],
+    "tip": "lately و recently و for و since بييجوا كتير مع الزمن ده."
+   },
+   {
+    "name": "Future: going to / will",
+    "ar": "المستقبل",
+    "count": "2",
+    "when": "going to لخطة قررتها قبل كده. will لتوقع أو وعد.",
+    "form": "am/is/are going to + verb · will / won't + verb",
+    "fromVideo": [
+     {
+      "t": 11,
+      "text": "today I'm going to talk about travel"
+     },
+     {
+      "t": 84,
+      "text": "trust me, you won't be disappointed"
+     }
+    ],
+    "more": [
+     {
+      "en": "I'm going to travel next month.",
+      "ar": "هسافر الشهر الجاي (مخطط)."
+     },
+     {
+      "en": "Don't worry, you won't be late.",
+      "ar": "متقلقش، مش هتتأخر."
+     }
+    ],
+    "tip": "بعد will الفعل على طول من غير to: you won't be، مش won't to be."
+   },
+   {
+    "name": "Modal: should",
+    "ar": "فعل مساعد: should",
+    "count": "2",
+    "when": "للنصيحة: المفروض تعمل كذا.",
+    "form": "should + verb (من غير to)",
+    "fromVideo": [
+     {
+      "t": 137,
+      "text": "you should definitely read the online reviews first"
+     }
+    ],
+    "more": [
+     {
+      "en": "You should book the hotel early.",
+      "ar": "المفروض تحجز الفندق بدري."
+     },
+     {
+      "en": "You shouldn't push on Friday.",
+      "ar": "المفروض متعملش push يوم الجمعة."
+     }
+    ],
+    "tip": "should من غير to: you should read، مش should to read."
+   }
+  ],
+  "chunks": [
+   {
+    "en": "one of my favorite places",
+    "ar": "من أكتر الأماكن اللي بحبها",
+    "t": 37,
+    "use": "Cairo is one of my favorite places.",
+    "useAr": "القاهرة من أكتر الأماكن اللي بحبها."
+   },
+   {
+    "en": "in case you don't know",
+    "ar": "لو مكنتش تعرف",
+    "t": 25,
+    "use": "In case you don't know, the meeting moved to 3.",
+    "useAr": "لو متعرفش، الميتينج اتنقل الساعة ٣."
+   },
+   {
+    "en": "I don't remember exactly",
+    "ar": "مش فاكر بالظبط",
+    "t": 36,
+    "use": "I don't remember exactly, but it was in May.",
+    "useAr": "مش فاكر بالظبط، بس كان في مايو.",
+    "hit": "I don't remember how many exactly"
+   },
+   {
+    "en": "in general",
+    "ar": "عمومًا",
+    "t": 52,
+    "use": "In general, I prefer short meetings.",
+    "useAr": "عمومًا، بفضّل الميتينجز القصيرة."
+   },
+   {
+    "en": "if you ever get the chance",
+    "ar": "لو جاتلك الفرصة",
+    "t": 77,
+    "use": "If you ever get the chance, visit Aswan.",
+    "useAr": "لو جاتلك الفرصة، زور أسوان."
+   },
+   {
+    "en": "trust me",
+    "ar": "صدّقني",
+    "t": 83,
+    "use": "Trust me, this fix will work.",
+    "useAr": "صدّقني، الحل ده هيشتغل."
+   },
+   {
+    "en": "speaking of",
+    "ar": "وبمناسبة الكلام عن",
+    "t": 86,
+    "use": "Speaking of deadlines, when is the release?",
+    "useAr": "وبمناسبة المواعيد، الـ release إمتى؟",
+    "hit": "speaking of Europe"
+   },
+   {
+    "en": "a few years ago",
+    "ar": "من كام سنة",
+    "t": 91,
+    "use": "I started coding a few years ago.",
+    "useAr": "بدأت أبرمج من كام سنة."
+   },
+   {
+    "en": "it's better to",
+    "ar": "الأحسن إنك",
+    "t": 140,
+    "use": "It's better to ask than to guess.",
+    "useAr": "الأحسن تسأل بدل ما تخمّن."
+   },
+   {
+    "en": "no matter where",
+    "ar": "مهما كان المكان",
+    "t": 155,
+    "use": "No matter where I work, I learn something new.",
+    "useAr": "مهما كان المكان اللي بشتغل فيه، بتعلم حاجة جديدة.",
+    "hit": "no matter where I travel"
+   },
+   {
+    "en": "in my opinion",
+    "ar": "في رأيي",
+    "t": 162,
+    "use": "In my opinion, testing is very important.",
+    "useAr": "في رأيي، التستنج مهم جدًا."
+   },
+   {
+    "en": "spend the night",
+    "ar": "يبات / يقضّي الليلة",
+    "t": 185,
+    "use": "We had to spend the night at the office.",
+    "useAr": "اضطرينا نبات في المكتب.",
+    "hit": "spend the night at the airport"
+   },
+   {
+    "en": "we can all agree that",
+    "ar": "كلنا نتفق إن",
+    "t": 197,
+    "use": "We can all agree that the app is faster now.",
+    "useAr": "كلنا نتفق إن الأبلكيشن بقى أسرع."
+   },
+   {
+    "en": "once in a while",
+    "ar": "من وقت للتاني",
+    "t": 200,
+    "use": "I work from home once in a while.",
+    "useAr": "بشتغل من البيت من وقت للتاني."
+   }
+  ],
+  "pronunciation": [
+   {
+    "word": "Hawaii",
+    "type": "Word stress",
+    "ipa": "/həˈwaɪ.i/",
+    "say": "هَ-وا-يي: الضغط على WAI",
+    "tip": "مش HA-waii.",
+    "t": 22
+   },
+   {
+    "word": "island",
+    "type": "Silent letter",
+    "ipa": "/ˈaɪ.lənd/",
+    "say": "آيلَند: الـ s ساكتة",
+    "tip": "مش is-land.",
+    "t": 26
+   },
+   {
+    "word": "Pacific",
+    "type": "P /p/ + stress",
+    "ipa": "/pəˈsɪf.ɪk/",
+    "say": "پَ-سي-فِك: الضغط على SI، والـ p بنفَس",
+    "tip": "مش ba-cific.",
+    "t": 29
+   },
+   {
+    "word": "favorite",
+    "type": "V /v/ + syllables",
+    "ipa": "/ˈfeɪ.vər.ɪt/",
+    "say": "فيڤ-رِت (مقطعين في الكلام السريع)",
+    "tip": "الـ v بالسنان على الشفة، مش f.",
+    "t": 37
+   },
+   {
+    "word": "countryside",
+    "type": "Spelling",
+    "ipa": "/ˈkʌn.tri.saɪd/",
+    "say": "كَن-تري-سايد: الـ ou = «أَ»",
+    "tip": "مش koun-try.",
+    "t": 55
+   },
+   {
+    "word": "through",
+    "type": "TH /θ/",
+    "ipa": "/θruː/",
+    "say": "ثرو: طرف لسانك بين سنانك",
+    "tip": "مش tru ولا sru. وكمان الـ gh ساكتة.",
+    "t": 67
+   },
+   {
+    "word": "experience",
+    "type": "P + stress",
+    "ipa": "/ɪkˈspɪr.i.əns/",
+    "say": "إك-سپي-ري-اِنس: الضغط على SPI",
+    "tip": "الـ p بنفَس.",
+    "t": 74
+   },
+   {
+    "word": "recommend",
+    "type": "Word stress",
+    "ipa": "/ˌrek.əˈmend/",
+    "say": "رِ-كَ-مِند: الضغط على MEND",
+    "tip": "مش RE-commend.",
+    "t": 79
+   },
+   {
+    "word": "disappointed",
+    "type": "-ed /ɪd/",
+    "ipa": "/ˌdɪs.əˈpɔɪn.tɪd/",
+    "say": "دِس-أ-پوين-تِد",
+    "tip": "بعد t الـ ed مقطع زيادة «ـِد».",
+    "t": 84
+   },
+   {
+    "word": "Europe",
+    "type": "Spelling",
+    "ipa": "/ˈjʊr.əp/",
+    "say": "يور-اَپ",
+    "tip": "مش eu-ro-pe.",
+    "t": 86
+   },
+   {
+    "word": "Portugal",
+    "type": "P /p/ + stress",
+    "ipa": "/ˈpɔːr.tʃə.ɡəl/",
+    "say": "پور-تشو-جول: الضغط على POR",
+    "tip": "الـ t بتتقال قريبة من «تش».",
+    "t": 88
+   },
+   {
+    "word": "bitten",
+    "type": "Glottal T",
+    "ipa": "/ˈbɪt.ən/",
+    "say": "بِتّن: الـ t بتتوقف في الزور",
+    "tip": "في الأمريكي بتتقال بسرعة «بِـْن».",
+    "t": 113
+   },
+   {
+    "word": "traveled",
+    "type": "-ed /d/",
+    "ipa": "/ˈtræv.əld/",
+    "say": "ترا-ڤِلد",
+    "tip": "الـ ed = «د»، من غير مقطع زيادة.",
+    "t": 20
+   },
+   {
+    "word": "canceled",
+    "type": "-ed /d/",
+    "ipa": "/ˈkæn.səld/",
+    "say": "كان-سِلد",
+    "tip": "مش can-cel-ed.",
+    "t": 180
+   }
+  ],
+  "connected": [
+   {
+    "text": "I'm going to talk",
+    "sounds": "I'm gonna talk",
+    "rule": "Reduction",
+    "ar": "going to + فعل بتبقى gonna في الكلام السريع.",
+    "t": 11,
+    "hit": "going to talk"
+   },
+   {
+    "text": "one of the funnest",
+    "sounds": "wʌ-nəv-thə funnest",
+    "rule": "Linking + Weak form",
+    "ar": "one of the بيتقالوا حتة واحدة: «وانَڤذَ».",
+    "t": 16,
+    "hit": "one of the"
+   },
+   {
+    "text": "in the middle of the",
+    "sounds": "in-thə mid-də-ləv-thə",
+    "rule": "Linking + Flap",
+    "ar": "middle of بيتلزقوا: «مِدِلَڤ».",
+    "t": 27,
+    "hit": "middle of the"
+   },
+   {
+    "text": "six or seven times",
+    "sounds": "six-er seven",
+    "rule": "Weak form",
+    "ar": "or بتتقال «ر» ضعيفة.",
+    "t": 33,
+    "hit": "six or seven"
+   },
+   {
+    "text": "trust me",
+    "sounds": "trus' me",
+    "rule": "Elision",
+    "ar": "الـ t في trust بتختفي قبل m.",
+    "t": 83,
+    "hit": "trust me"
+   },
+   {
+    "text": "a lot of time",
+    "sounds": "ə lo-də time",
+    "rule": "Linking + Flap T",
+    "ar": "الـ t بين حرفين متحركين بتبقى d خفيفة: «ألادَ».",
+    "t": 97,
+    "hit": "a lot of time"
+   },
+   {
+    "text": "I don't know if",
+    "sounds": "I dunno if",
+    "rule": "Reduction",
+    "ar": "في الكلام العادي don't know = «دانو».",
+    "t": 116,
+    "hit": "don't know"
+   },
+   {
+    "text": "it's not a fun experience",
+    "sounds": "its no-də fun",
+    "rule": "Flap T + Linking",
+    "ar": "not a بتتقال «نادَ».",
+    "t": 121,
+    "hit": "not a fun"
+   },
+   {
+    "text": "spend the night at the airport",
+    "sounds": "nai-dət thee airport",
+    "rule": "Flap T + Linking",
+    "ar": "night at = «نايدَت».",
+    "t": 185,
+    "hit": "night at the airport"
+   }
+  ],
+  "writing": [
+   {
+    "q": "Write about your favorite trip. Use the past simple, and one sentence with \"I've been to ...\".",
+    "ar": "اكتب عن أحسن رحلة رحتها، بالماضي، وجملة واحدة فيها I've been to ..."
+   }
+  ],
+  "speaking": [
+   {
+    "q": "What is your favorite place that you've traveled to? Why?",
+    "ar": "إيه أكتر مكان سافرته وحبيته؟ وليه؟",
+    "model": "My favorite place is Alexandria. I've been there many times. I love the sea and the food, and the weather is nice in summer."
+   },
+   {
+    "q": "Do you prefer the beach or the mountains? Why?",
+    "ar": "بتفضّل البحر ولا الجبال؟ وليه؟",
+    "model": "In general, I prefer the beach. I love swimming, and the sea makes me calm."
+   },
+   {
+    "q": "Tell me about a bad travel experience.",
+    "ar": "احكي عن تجربة سفر وحشة حصلتلك (بالماضي).",
+    "model": "A few years ago, my flight was delayed for five hours. I had to wait at the airport, and I was very tired."
+   }
+  ]
+ },
  "qZ8QaAcloC8": {
   "v": "qZ8QaAcloC8",
   "title": "Ep. 30 At the Doctor | Slow English Listening for Beginners (A1-A2)",

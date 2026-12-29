@@ -231,7 +231,9 @@ function bindPaste() {
   $("paste-go").onclick = async () => {
     const raw = $("paste").value.trim(); if (!raw) return toast("الصق النص الأول");
     try { T = await api("/api/transcript", { v: curV, raw }); } catch (e) { return toast(e.message); }
-    toast("الـ transcript اتحط ✓ (" + T.lines.length + " سطر)"); curLine = -1; drawListen(); drawWordsTab(); drawShadow(); drawTenses(); drawWrite();
+    toast("الـ transcript اتحط ✓ (" + T.lines.length + " سطر)"); curLine = -1; shIdx = 0; wIdx = 0;
+    if (chunksData && !chunksData.prep) chunksData = null; if (soundsData && !soundsData.prep) soundsData = null;
+    drawListen(); drawWordsTab(); drawShadow(); drawTenses(); drawWrite(); drawChunks(); drawSounds(); drawSpeak();
   };
 }
 function drawListen() {
